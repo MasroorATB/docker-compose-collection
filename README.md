@@ -6,30 +6,64 @@ Independent self-hosting templates. Docker Compose v2 required. Templates are no
 
 All published host port/protocol mappings are coordinated in the [central port registry](docs/ports.md). The registry also documents upstream container ports and secondary ports. Run `python3 scripts/check-ports.py` before deploying to check local overrides, or `python3 scripts/check-ports.py --examples` to check committed defaults. TCP and UDP are separate protocols.
 
-## Catalog (20 stacks)
+## Application catalog (20 stacks)
 
-| Stack | Category | Default primary host port |
-|---|---|---|
-| [komga](komga/README.md) | Media | 8080 |
-| [jellyfin](media/jellyfin/README.md) | Media | 8096 |
-| [audiobookshelf](media/audiobookshelf/README.md) | Media | 13378 |
-| [navidrome](media/navidrome/README.md) | Media | 4533 |
-| [uptime-kuma](monitoring/uptime-kuma/README.md) | Monitoring | 3001 |
-| [grafana](monitoring/grafana/README.md) | Monitoring | 3000 |
-| [stirling-pdf](productivity/stirling-pdf/README.md) | Productivity | 8082 |
-| [syncthing](productivity/syncthing/README.md) | Productivity | 8384 |
-| [vaultwarden](security/vaultwarden/README.md) | Security | 8222 |
-| [portainer](management/portainer/README.md) | Management | 9443 |
-| [dozzle](management/dozzle/README.md) | Management | 9999 |
-| [nginx-proxy-manager](networking/nginx-proxy-manager/README.md) | Networking | 8181 |
-| [gitea](development/gitea/README.md) | Development | 3005 |
-| [it-tools](productivity/it-tools/README.md) | Productivity | 8083 |
-| [homepage](productivity/homepage/README.md) | Productivity | 3006 |
-| [prometheus](monitoring/prometheus/README.md) | Monitoring | 9090 |
-| [redis](development/redis/README.md) | Development | 6379 |
-| [adminer](development/adminer/README.md) | Development | 8084 |
-| [calibre-web](media/calibre-web/README.md) | Media | 8085 |
-| [wg-easy](wg-easy/README.md) | Networking | 51820/udp, 51821/tcp |
+Select an application name for local installation instructions. Project links lead to the upstream maintainers. Icons are illustrative, not official trademarks. Host → container ports are shown below; all ports are TCP unless marked UDP.
+
+### Media
+
+| Service | What it does | Host → container | Upstream |
+|---|---|---|---|
+| 📚 **[Komga](komga/README.md)** | Digital library server for comics, manga and ebooks, with browser reading and reading-progress tracking. | `8080 → 25600` | [Project](https://komga.org/) · [Source](https://github.com/gotson/komga) |
+| 🎬 **[Jellyfin](media/jellyfin/README.md)** | Stream your own movies, TV shows and music to compatible clients. | `8096 → 8096` | [Project](https://jellyfin.org/) · [Source](https://github.com/jellyfin/jellyfin) |
+| 🎧 **[Audiobookshelf](media/audiobookshelf/README.md)** | Organize and stream audiobooks and podcasts, with listening progress. | `13378 → 80` | [Project](https://www.audiobookshelf.org/) · [Source](https://github.com/advplyr/audiobookshelf) |
+| 🎵 **[Navidrome](media/navidrome/README.md)** | Personal music streaming server compatible with Subsonic clients. | `4533 → 4533` | [Project](https://www.navidrome.org/) · [Source](https://github.com/navidrome/navidrome) |
+| 📖 **[Calibre-Web](media/calibre-web/README.md)** | Browse, manage and read an existing Calibre ebook library through a web interface. | `8085 → 8083` | [Project](https://github.com/janeczku/calibre-web) · [Source](https://github.com/janeczku/calibre-web) |
+
+### Management
+
+| Service | What it does | Host → container | Upstream |
+|---|---|---|---|
+| 🐳 **[Portainer](management/portainer/README.md)** | Web management interface for Docker containers, images, volumes and stacks. | `9443 → 9443` | [Project](https://www.portainer.io/) · [Source](https://github.com/portainer/portainer) |
+| 📋 **[Dozzle](management/dozzle/README.md)** | Lightweight web interface for viewing and searching container logs in real time. | `9999 → 8080` | [Project](https://dozzle.dev/) · [Source](https://github.com/amir20/dozzle) |
+
+### Monitoring
+
+| Service | What it does | Host → container | Upstream |
+|---|---|---|---|
+| 💓 **[Uptime Kuma](monitoring/uptime-kuma/README.md)** | Monitor service availability and receive alerts when endpoints fail. | `3001 → 3001` | [Project](https://github.com/louislam/uptime-kuma) · [Source](https://github.com/louislam/uptime-kuma) |
+| 📊 **[Grafana](monitoring/grafana/README.md)** | Create dashboards and visualize metrics and other data from connected sources. | `3000 → 3000` | [Project](https://grafana.com/oss/grafana/) · [Source](https://github.com/grafana/grafana) |
+| 📈 **[Prometheus](monitoring/prometheus/README.md)** | Collect and query time-series metrics for infrastructure and applications. | `9090 → 9090` | [Project](https://prometheus.io/) · [Source](https://github.com/prometheus/prometheus) |
+
+### Networking
+
+| Service | What it does | Host → container | Upstream |
+|---|---|---|---|
+| 🌐 **[Nginx Proxy Manager](networking/nginx-proxy-manager/README.md)** | Manage reverse proxy hosts, redirects and TLS certificates through a web UI. | `8181 → 81`<br>`80 → 80`<br>`443 → 443` | [Project](https://nginxproxymanager.com/) · [Source](https://github.com/NginxProxyManager/nginx-proxy-manager) |
+| 🔒 **[WG-Easy](wg-easy/README.md)** | Manage a WireGuard VPN server and client configurations through a web interface. | `51821 → 51821`<br>`51820 → 51820/udp` | [Project](https://wg-easy.github.io/wg-easy/) · [Source](https://github.com/wg-easy/wg-easy) |
+
+### Productivity
+
+| Service | What it does | Host → container | Upstream |
+|---|---|---|---|
+| 🏠 **[Homepage](productivity/homepage/README.md)** | Customizable dashboard for links, service widgets and home-lab status. | `3006 → 3000` | [Project](https://gethomepage.dev/) · [Source](https://github.com/gethomepage/homepage) |
+| 🔄 **[Syncthing](productivity/syncthing/README.md)** | Synchronize files directly between trusted devices without central cloud storage. | `8384 → 8384`<br>`22000 → 22000`<br>`22000 → 22000/udp` | [Project](https://syncthing.net/) · [Source](https://github.com/syncthing/syncthing) |
+| 📄 **[Stirling PDF](productivity/stirling-pdf/README.md)** | Browser-based PDF tools for merging, splitting, converting and editing documents. | `8082 → 8080` | [Project](https://www.stirlingpdf.com/) · [Source](https://github.com/Stirling-Tools/Stirling-PDF) |
+| 🧰 **[IT-Tools](productivity/it-tools/README.md)** | Collection of browser utilities for encoding, formatting, hashing and other technical tasks. | `8083 → 80` | [Project](https://it-tools.tech/) · [Source](https://github.com/CorentinTh/it-tools) |
+
+### Security
+
+| Service | What it does | Host → container | Upstream |
+|---|---|---|---|
+| 🔐 **[Vaultwarden](security/vaultwarden/README.md)** | Unofficial Bitwarden-compatible password vault server written in Rust. | `8222 → 80` | [Project](https://github.com/dani-garcia/vaultwarden) · [Source](https://github.com/dani-garcia/vaultwarden) |
+
+### Development
+
+| Service | What it does | Host → container | Upstream |
+|---|---|---|---|
+| ☕ **[Gitea](development/gitea/README.md)** | Self-hosted Git repository platform with issues and pull requests. | `3005 → 3000` | [Project](https://about.gitea.com/) · [Source](https://github.com/go-gitea/gitea) |
+| 🗃️ **[Adminer](development/adminer/README.md)** | Lightweight web interface for administering supported SQL databases. | `8084 → 8080` | [Project](https://www.adminer.org/) · [Source](https://github.com/vrana/adminer) |
+| ⚡ **[Redis](development/redis/README.md)** | In-memory data store for caching, data structures and messaging. | `6379 → 6379` | [Project](https://redis.io/) · [Source](https://github.com/redis/redis) |
 
 ## Quick start
 

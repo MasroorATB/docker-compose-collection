@@ -1,0 +1,372 @@
+[
+  {
+    "path": "komga",
+    "name": "Komga",
+    "category": "Media",
+    "icon": "📚",
+    "description": "Digital library server for comics, manga and ebooks, with browser reading and reading-progress tracking.",
+    "project": "https://komga.org/",
+    "source": "https://github.com/gotson/komga",
+    "ports": [
+      {
+        "host": 8080,
+        "target": 25600,
+        "protocol": "tcp",
+        "purpose": "primary"
+      }
+    ]
+  },
+  {
+    "path": "media/jellyfin",
+    "name": "Jellyfin",
+    "category": "Media",
+    "icon": "🎬",
+    "description": "Stream your own movies, TV shows and music to compatible clients.",
+    "project": "https://jellyfin.org/",
+    "source": "https://github.com/jellyfin/jellyfin",
+    "ports": [
+      {
+        "host": 8096,
+        "target": 8096,
+        "protocol": "tcp",
+        "purpose": "primary"
+      }
+    ]
+  },
+  {
+    "path": "media/audiobookshelf",
+    "name": "Audiobookshelf",
+    "category": "Media",
+    "icon": "🎧",
+    "description": "Organize and stream audiobooks and podcasts, with listening progress.",
+    "project": "https://www.audiobookshelf.org/",
+    "source": "https://github.com/advplyr/audiobookshelf",
+    "ports": [
+      {
+        "host": 13378,
+        "target": 80,
+        "protocol": "tcp",
+        "purpose": "primary"
+      }
+    ]
+  },
+  {
+    "path": "media/navidrome",
+    "name": "Navidrome",
+    "category": "Media",
+    "icon": "🎵",
+    "description": "Personal music streaming server compatible with Subsonic clients.",
+    "project": "https://www.navidrome.org/",
+    "source": "https://github.com/navidrome/navidrome",
+    "ports": [
+      {
+        "host": 4533,
+        "target": 4533,
+        "protocol": "tcp",
+        "purpose": "primary"
+      }
+    ]
+  },
+  {
+    "path": "media/calibre-web",
+    "name": "Calibre-Web",
+    "category": "Media",
+    "icon": "📖",
+    "description": "Browse, manage and read an existing Calibre ebook library through a web interface.",
+    "project": "https://github.com/janeczku/calibre-web",
+    "source": "https://github.com/janeczku/calibre-web",
+    "ports": [
+      {
+        "host": 8085,
+        "target": 8083,
+        "protocol": "tcp",
+        "purpose": "primary"
+      }
+    ]
+  },
+  {
+    "path": "management/portainer",
+    "name": "Portainer",
+    "category": "Management",
+    "icon": "🐳",
+    "description": "Web management interface for Docker containers, images, volumes and stacks.",
+    "project": "https://www.portainer.io/",
+    "source": "https://github.com/portainer/portainer",
+    "ports": [
+      {
+        "host": 9443,
+        "target": 9443,
+        "protocol": "tcp",
+        "purpose": "primary"
+      }
+    ]
+  },
+  {
+    "path": "management/dozzle",
+    "name": "Dozzle",
+    "category": "Management",
+    "icon": "📋",
+    "description": "Lightweight web interface for viewing and searching container logs in real time.",
+    "project": "https://dozzle.dev/",
+    "source": "https://github.com/amir20/dozzle",
+    "ports": [
+      {
+        "host": 9999,
+        "target": 8080,
+        "protocol": "tcp",
+        "purpose": "primary"
+      }
+    ]
+  },
+  {
+    "path": "monitoring/uptime-kuma",
+    "name": "Uptime Kuma",
+    "category": "Monitoring",
+    "icon": "💓",
+    "description": "Monitor service availability and receive alerts when endpoints fail.",
+    "project": "https://github.com/louislam/uptime-kuma",
+    "source": "https://github.com/louislam/uptime-kuma",
+    "ports": [
+      {
+        "host": 3001,
+        "target": 3001,
+        "protocol": "tcp",
+        "purpose": "primary"
+      }
+    ]
+  },
+  {
+    "path": "monitoring/grafana",
+    "name": "Grafana",
+    "category": "Monitoring",
+    "icon": "📊",
+    "description": "Create dashboards and visualize metrics and other data from connected sources.",
+    "project": "https://grafana.com/oss/grafana/",
+    "source": "https://github.com/grafana/grafana",
+    "ports": [
+      {
+        "host": 3000,
+        "target": 3000,
+        "protocol": "tcp",
+        "purpose": "primary"
+      }
+    ]
+  },
+  {
+    "path": "monitoring/prometheus",
+    "name": "Prometheus",
+    "category": "Monitoring",
+    "icon": "📈",
+    "description": "Collect and query time-series metrics for infrastructure and applications.",
+    "project": "https://prometheus.io/",
+    "source": "https://github.com/prometheus/prometheus",
+    "ports": [
+      {
+        "host": 9090,
+        "target": 9090,
+        "protocol": "tcp",
+        "purpose": "primary"
+      }
+    ]
+  },
+  {
+    "path": "networking/nginx-proxy-manager",
+    "name": "Nginx Proxy Manager",
+    "category": "Networking",
+    "icon": "🌐",
+    "description": "Manage reverse proxy hosts, redirects and TLS certificates through a web UI.",
+    "project": "https://nginxproxymanager.com/",
+    "source": "https://github.com/NginxProxyManager/nginx-proxy-manager",
+    "ports": [
+      {
+        "host": 8181,
+        "target": 81,
+        "protocol": "tcp",
+        "purpose": "primary"
+      },
+      {
+        "host": 80,
+        "target": 80,
+        "protocol": "tcp",
+        "purpose": "HTTP proxy"
+      },
+      {
+        "host": 443,
+        "target": 443,
+        "protocol": "tcp",
+        "purpose": "HTTPS proxy"
+      }
+    ]
+  },
+  {
+    "path": "wg-easy",
+    "name": "WG-Easy",
+    "category": "Networking",
+    "icon": "🔒",
+    "description": "Manage a WireGuard VPN server and client configurations through a web interface.",
+    "project": "https://wg-easy.github.io/wg-easy/",
+    "source": "https://github.com/wg-easy/wg-easy",
+    "ports": [
+      {
+        "host": 51821,
+        "target": 51821,
+        "protocol": "tcp",
+        "purpose": "primary"
+      },
+      {
+        "host": 51820,
+        "target": 51820,
+        "protocol": "udp",
+        "purpose": "VPN"
+      }
+    ]
+  },
+  {
+    "path": "productivity/homepage",
+    "name": "Homepage",
+    "category": "Productivity",
+    "icon": "🏠",
+    "description": "Customizable dashboard for links, service widgets and home-lab status.",
+    "project": "https://gethomepage.dev/",
+    "source": "https://github.com/gethomepage/homepage",
+    "ports": [
+      {
+        "host": 3006,
+        "target": 3000,
+        "protocol": "tcp",
+        "purpose": "primary"
+      }
+    ]
+  },
+  {
+    "path": "productivity/syncthing",
+    "name": "Syncthing",
+    "category": "Productivity",
+    "icon": "🔄",
+    "description": "Synchronize files directly between trusted devices without central cloud storage.",
+    "project": "https://syncthing.net/",
+    "source": "https://github.com/syncthing/syncthing",
+    "ports": [
+      {
+        "host": 8384,
+        "target": 8384,
+        "protocol": "tcp",
+        "purpose": "primary"
+      },
+      {
+        "host": 22000,
+        "target": 22000,
+        "protocol": "tcp",
+        "purpose": "sync"
+      },
+      {
+        "host": 22000,
+        "target": 22000,
+        "protocol": "udp",
+        "purpose": "QUIC sync"
+      }
+    ]
+  },
+  {
+    "path": "productivity/stirling-pdf",
+    "name": "Stirling PDF",
+    "category": "Productivity",
+    "icon": "📄",
+    "description": "Browser-based PDF tools for merging, splitting, converting and editing documents.",
+    "project": "https://www.stirlingpdf.com/",
+    "source": "https://github.com/Stirling-Tools/Stirling-PDF",
+    "ports": [
+      {
+        "host": 8082,
+        "target": 8080,
+        "protocol": "tcp",
+        "purpose": "primary"
+      }
+    ]
+  },
+  {
+    "path": "productivity/it-tools",
+    "name": "IT-Tools",
+    "category": "Productivity",
+    "icon": "🧰",
+    "description": "Collection of browser utilities for encoding, formatting, hashing and other technical tasks.",
+    "project": "https://it-tools.tech/",
+    "source": "https://github.com/CorentinTh/it-tools",
+    "ports": [
+      {
+        "host": 8083,
+        "target": 80,
+        "protocol": "tcp",
+        "purpose": "primary"
+      }
+    ]
+  },
+  {
+    "path": "security/vaultwarden",
+    "name": "Vaultwarden",
+    "category": "Security",
+    "icon": "🔐",
+    "description": "Unofficial Bitwarden-compatible password vault server written in Rust.",
+    "project": "https://github.com/dani-garcia/vaultwarden",
+    "source": "https://github.com/dani-garcia/vaultwarden",
+    "ports": [
+      {
+        "host": 8222,
+        "target": 80,
+        "protocol": "tcp",
+        "purpose": "primary"
+      }
+    ]
+  },
+  {
+    "path": "development/gitea",
+    "name": "Gitea",
+    "category": "Development",
+    "icon": "☕",
+    "description": "Self-hosted Git repository platform with issues and pull requests.",
+    "project": "https://about.gitea.com/",
+    "source": "https://github.com/go-gitea/gitea",
+    "ports": [
+      {
+        "host": 3005,
+        "target": 3000,
+        "protocol": "tcp",
+        "purpose": "primary"
+      }
+    ]
+  },
+  {
+    "path": "development/adminer",
+    "name": "Adminer",
+    "category": "Development",
+    "icon": "🗃️",
+    "description": "Lightweight web interface for administering supported SQL databases.",
+    "project": "https://www.adminer.org/",
+    "source": "https://github.com/vrana/adminer",
+    "ports": [
+      {
+        "host": 8084,
+        "target": 8080,
+        "protocol": "tcp",
+        "purpose": "primary"
+      }
+    ]
+  },
+  {
+    "path": "development/redis",
+    "name": "Redis",
+    "category": "Development",
+    "icon": "⚡",
+    "description": "In-memory data store for caching, data structures and messaging.",
+    "project": "https://redis.io/",
+    "source": "https://github.com/redis/redis",
+    "ports": [
+      {
+        "host": 6379,
+        "target": 6379,
+        "protocol": "tcp",
+        "purpose": "primary"
+      }
+    ]
+  }
+]
