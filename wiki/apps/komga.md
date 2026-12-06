@@ -6,7 +6,7 @@ Digital library server for comics, manga and ebooks, with browser reading and re
 
 **Category:** Media  
 **Official project:** [Website](https://komga.org/) · [Source code](https://github.com/gotson/komga)  
-**Repository stack:** [Installation README](../../komga/README.md) · [Compose file](../../komga/docker-compose.yml) · [Environment example](../../komga/.env.example)
+**Repository stack:** [Installation README](../../media/komga/README.md) · [Compose file](../../media/komga/docker-compose.yml) · [Environment example](../../media/komga/.env.example)
 
 ## Published ports
 

@@ -6,7 +6,7 @@ Manage a WireGuard VPN server and client configurations through a web interface.
 
 **Category:** Networking  
 **Official project:** [Website](https://wg-easy.github.io/wg-easy/) · [Source code](https://github.com/wg-easy/wg-easy)  
-**Repository stack:** [Installation README](../../wg-easy/README.md) · [Compose file](../../wg-easy/docker-compose.yml) · [Environment example](../../wg-easy/.env.example)
+**Repository stack:** [Installation README](../../networking/wg-easy/README.md) · [Compose file](../../networking/wg-easy/docker-compose.yml) · [Environment example](../../networking/wg-easy/.env.example)
 
 ## Published ports
 
