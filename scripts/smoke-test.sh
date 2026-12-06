@@ -61,6 +61,8 @@ case "$stack_dir" in
         ;;
 esac
 
+# Invoked indirectly by the EXIT trap below; ShellCheck cannot infer this.
+# shellcheck disable=SC2329
 cleanup() {
     # Retain the original test result unless cleanup itself fails.
     local status=$?
@@ -68,7 +70,7 @@ cleanup() {
     docker compose down -v --remove-orphans || status=1
     exit "$status"
 }
-trap cleanup EXIT
+trap 'cleanup' EXIT
 
 printf '==> Starting disposable stack: %s\n' "$stack_dir"
 docker compose pull
