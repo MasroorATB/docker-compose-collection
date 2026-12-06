@@ -4,6 +4,18 @@ Category: Development. Upstream: https://hub.docker.com/_/redis
 
 ## Deploy
 
+Before starting, generate a private Redis configuration on the host (Linux/macOS shell). Run these commands once from this directory; do not overwrite an existing credential:
+
+```sh
+umask 077
+mkdir -p secrets
+( set -C; printf 'requirepass %s\n' "$(openssl rand -hex 32)" > secrets/redis.conf )
+chmod 644 secrets/redis.conf
+chmod 700 secrets
+```
+
+The file must be readable by the Redis container user; the parent directory restricts host access. Back up the file securely. Existing clients must be updated to authenticate. The healthcheck verifies unauthenticated access is rejected; test authenticated reads and writes separately. Never expose Redis publicly.
+
 From this directory, copy .env.example to .env, review settings, create bind directories with appropriate ownership (do not chmod 777), then run:
 
 ```sh
@@ -14,7 +26,7 @@ docker compose ps
 docker compose logs --tail=100
 ```
 
-Local port: 6379. For remote administration, use an SSH tunnel or trusted HTTPS proxy. No authentication is configured; local trusted development only. Do not expose this port or use it for production.
+Local port: 6379. Use an SSH tunnel for remote administration; Redis is not an HTTP service. Authentication is required, but traffic is not encrypted by default. Local trusted development only.
 
 ## Maintenance
 

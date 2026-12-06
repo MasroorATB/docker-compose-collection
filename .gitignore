@@ -6,7 +6,7 @@
 **/configs/
 **/cache/
 **/books/
-**/media/
+/media/jellyfin/media/
 **/music/
 **/audiobooks/
 **/podcasts/
@@ -15,7 +15,9 @@
 **/letsencrypt/
 **/trainingData/
 **/backups/
+**/secrets/
 *.pem
 *.key
 *.sqlite*
 *.tar.gz
+__pycache__/

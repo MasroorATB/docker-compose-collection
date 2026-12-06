@@ -13,6 +13,14 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+    # Password is stored in a local Redis configuration file, never in Compose or Git.
     volumes:
       - ./data:/data
-    command: ["redis-server", "--appendonly", "yes"]
+      - ./secrets/redis.conf:/run/redis/redis.conf:ro
+    command: ["redis-server", "/run/redis/redis.conf", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping 2>&1 | grep -q NOAUTH"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

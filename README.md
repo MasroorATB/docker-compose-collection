@@ -65,6 +65,10 @@ Select an application name for local installation instructions. Project links le
 | 🗃️ **[Adminer](development/adminer/README.md)** | Lightweight web interface for administering supported SQL databases. | `8084 → 8080` | [Project](https://www.adminer.org/) · [Source](https://github.com/vrana/adminer) |
 | ⚡ **[Redis](development/redis/README.md)** | In-memory data store for caching, data structures and messaging. | `6379 → 6379` | [Project](https://redis.io/) · [Source](https://github.com/redis/redis) |
 
+## Audit and maintenance
+
+See [audit status](docs/audit.md). Run `bash scripts/validate.sh` for Compose and catalog checks. Optional local image vulnerability scanning: `bash scripts/scan-images.sh` (requires Trivy). Offline bind-directory backup helper: `bash scripts/backup-bind.sh STACK_DIR /absolute/path/outside/repo/archive.tar.gz` (not for named volumes or external databases). Redis requires initial password setup as documented in its README.
+
 ## Quick start
 
 Clone with authenticated Git if private. Choose a stack, cd into its directory, copy .env.example to .env, review paths, permissions and image tags, then run docker compose config -q and docker compose up -d. Use an SSH tunnel for loopback services. Do not start all stacks blindly. Review [security](docs/security.md), [backups](docs/backups.md), [Cloudflare](docs/cloudflare.md), [installation](docs/installation.md), and [maintenance](docs/maintenance.md).
