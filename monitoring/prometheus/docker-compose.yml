@@ -1,20 +1,35 @@
+# prometheus | Docker Compose v2
+# Deployment instructions: README.md | Local overrides: .env.example
+# Port registry: ../../docs/ports.md
+
 services:
   prometheus:
+
+    # Container image; set IMAGE in .env to a tested tag or digest.
     image: ${IMAGE:-prom/prometheus:latest}
+
+    # Restart policy.
     restart: unless-stopped
     # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
     # Upstream port reference: https://prometheus.io/docs/prometheus/latest/installation/
     ports:
       - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-9090}:9090" # Developer container port: 9090/tcp
+
+    # Container security settings.
     security_opt:
       - no-new-privileges:true
+
+    # Bounded Docker logs.
     logging:
       driver: json-file
       options:
         max-size: "10m"
         max-file: "3"
+
+    # Persistent storage and host mounts; review ownership before deployment.
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus-data:/prometheus
+
 volumes:
   prometheus-data:

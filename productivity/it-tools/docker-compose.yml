@@ -1,13 +1,25 @@
+# it-tools | Docker Compose v2
+# Deployment instructions: README.md | Local overrides: .env.example
+# Port registry: ../../docs/ports.md
+
 services:
   it-tools:
+
+    # Container image; set IMAGE in .env to a tested tag or digest.
     image: ${IMAGE:-corentinth/it-tools:latest}
+
+    # Restart policy.
     restart: unless-stopped
     # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
     # Upstream port reference: https://github.com/CorentinTh/it-tools
     ports:
       - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8083}:80" # Developer container port: 80/tcp
+
+    # Container security settings.
     security_opt:
       - no-new-privileges:true
+
+    # Bounded Docker logs.
     logging:
       driver: json-file
       options:

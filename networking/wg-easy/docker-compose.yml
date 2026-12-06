@@ -1,8 +1,18 @@
+# wg-easy | Docker Compose v2
+# Deployment instructions: README.md | Local overrides: .env.example
+# Port registry: ../../docs/ports.md
+
 services:
   wg-easy:
+
+    # Container image; set IMAGE in .env to a tested tag or digest.
     image: ${IMAGE:-ghcr.io/wg-easy/wg-easy:15}
+
+    # Application settings; never commit real secrets.
     environment:
       INSECURE: "false"
+
+    # Persistent storage and host mounts; review ownership before deployment.
     volumes:
       - ./wireguard:/etc/wireguard
       - /lib/modules:/lib/modules:ro
@@ -11,25 +21,36 @@ services:
     ports:
       - "${VPN_PORT:-51820}:51820/udp" # Developer container port: 51820/udp
       - "${BIND_IP:-127.0.0.1}:${UI_PORT:-51821}:51821/tcp" # Developer container port: 51821/tcp
+
+    # Required elevated Linux capabilities.
     cap_add:
       - NET_ADMIN
       - SYS_MODULE
+
+    # Required kernel networking settings.
     sysctls:
       net.ipv4.ip_forward: "1"
       net.ipv4.conf.all.src_valid_mark: "1"
       net.ipv6.conf.all.disable_ipv6: "0"
       net.ipv6.conf.all.forwarding: "1"
       net.ipv6.conf.default.forwarding: "1"
+
+    # Container network attachment.
     networks:
       wg:
         ipv4_address: 10.42.42.42
         ipv6_address: fdcc:ad94:bacf:61a3::2a
+
+    # Restart policy.
     restart: unless-stopped
+
+    # Bounded Docker logs.
     logging:
       driver: json-file
       options:
         max-size: "10m"
         max-file: "3"
+
 networks:
   wg:
     enable_ipv6: true

@@ -1,6 +1,14 @@
+# syncthing | Docker Compose v2
+# Deployment instructions: README.md | Local overrides: .env.example
+# Port registry: ../../docs/ports.md
+
 services:
   syncthing:
+
+    # Container image; set IMAGE in .env to a tested tag or digest.
     image: ${IMAGE:-syncthing/syncthing:latest}
+
+    # Restart policy.
     restart: unless-stopped
     # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
     # Upstream port reference: https://docs.syncthing.net/users/firewall.html
@@ -8,15 +16,23 @@ services:
       - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8384}:8384" # Developer container port: 8384/tcp
       - "${SYNC_BIND_IP:-127.0.0.1}:22000:22000/tcp" # Developer container port: 22000/tcp
       - "${SYNC_BIND_IP:-127.0.0.1}:22000:22000/udp" # Developer container port: 22000/udp
+
+    # Container security settings.
     security_opt:
       - no-new-privileges:true
+
+    # Bounded Docker logs.
     logging:
       driver: json-file
       options:
         max-size: "10m"
         max-file: "3"
+
+    # Persistent storage and host mounts; review ownership before deployment.
     volumes:
       - ./data:/var/syncthing
+
+    # Application settings; never commit real secrets.
     environment:
       PUID: ${PUID:-1000}
       PGID: ${PGID:-1000}

@@ -1,18 +1,32 @@
+# stirling-pdf | Docker Compose v2
+# Deployment instructions: README.md | Local overrides: .env.example
+# Port registry: ../../docs/ports.md
+
 services:
   stirling-pdf:
+
+    # Container image; set IMAGE in .env to a tested tag or digest.
     image: ${IMAGE:-stirlingtools/stirling-pdf:latest}
+
+    # Restart policy.
     restart: unless-stopped
     # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
     # Upstream port reference: https://docs.stirlingpdf.com/
     ports:
       - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8082}:8080" # Developer container port: 8080/tcp
+
+    # Container security settings.
     security_opt:
       - no-new-privileges:true
+
+    # Bounded Docker logs.
     logging:
       driver: json-file
       options:
         max-size: "10m"
         max-file: "3"
+
+    # Persistent storage and host mounts; review ownership before deployment.
     volumes:
       - ./configs:/configs
       - ./trainingData:/usr/share/tessdata
