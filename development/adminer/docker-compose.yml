@@ -2,8 +2,10 @@ services:
   adminer:
     image: ${IMAGE:-adminer:latest}
     restart: unless-stopped
+    # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
+    # Upstream port reference: https://hub.docker.com/_/adminer
     ports:
-      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8084}:8080"
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8084}:8080" # Developer container port: 8080/tcp
     security_opt:
       - no-new-privileges:true
     logging:

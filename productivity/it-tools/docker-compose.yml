@@ -2,8 +2,10 @@ services:
   it-tools:
     image: ${IMAGE:-corentinth/it-tools:latest}
     restart: unless-stopped
+    # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
+    # Upstream port reference: https://github.com/CorentinTh/it-tools
     ports:
-      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8083}:80"
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8083}:80" # Developer container port: 80/tcp
     security_opt:
       - no-new-privileges:true
     logging:

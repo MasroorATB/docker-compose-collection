@@ -2,8 +2,10 @@ services:
   redis:
     image: ${IMAGE:-redis:7-alpine}
     restart: unless-stopped
+    # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
+    # Upstream port reference: https://hub.docker.com/_/redis
     ports:
-      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-6379}:6379"
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-6379}:6379" # Developer container port: 6379/tcp
     security_opt:
       - no-new-privileges:true
     logging:

@@ -2,8 +2,10 @@ services:
   audiobookshelf:
     image: ${IMAGE:-ghcr.io/advplyr/audiobookshelf:latest}
     restart: unless-stopped
+    # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
+    # Upstream port reference: https://www.audiobookshelf.org/guides/docker-install/
     ports:
-      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-13378}:80"
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-13378}:80" # Developer container port: 80/tcp
     security_opt:
       - no-new-privileges:true
     logging:

@@ -2,8 +2,10 @@ services:
   grafana:
     image: ${IMAGE:-grafana/grafana:latest}
     restart: unless-stopped
+    # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
+    # Upstream port reference: https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/
     ports:
-      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-3000}:3000"
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-3000}:3000" # Developer container port: 3000/tcp
     security_opt:
       - no-new-privileges:true
     logging:

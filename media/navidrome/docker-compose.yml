@@ -2,8 +2,10 @@ services:
   navidrome:
     image: ${IMAGE:-deluan/navidrome:latest}
     restart: unless-stopped
+    # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
+    # Upstream port reference: https://www.navidrome.org/docs/installation/docker/
     ports:
-      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-4533}:4533"
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-4533}:4533" # Developer container port: 4533/tcp
     security_opt:
       - no-new-privileges:true
     logging:

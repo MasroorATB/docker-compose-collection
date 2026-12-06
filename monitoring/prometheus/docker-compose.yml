@@ -2,8 +2,10 @@ services:
   prometheus:
     image: ${IMAGE:-prom/prometheus:latest}
     restart: unless-stopped
+    # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
+    # Upstream port reference: https://prometheus.io/docs/prometheus/latest/installation/
     ports:
-      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-9090}:9090"
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-9090}:9090" # Developer container port: 9090/tcp
     security_opt:
       - no-new-privileges:true
     logging:

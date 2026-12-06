@@ -2,8 +2,10 @@ services:
   uptime-kuma:
     image: ${IMAGE:-louislam/uptime-kuma:2}
     restart: unless-stopped
+    # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
+    # Upstream port reference: https://github.com/louislam/uptime-kuma
     ports:
-      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-3001}:3001"
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-3001}:3001" # Developer container port: 3001/tcp
     security_opt:
       - no-new-privileges:true
     logging:

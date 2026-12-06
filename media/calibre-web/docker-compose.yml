@@ -2,8 +2,10 @@ services:
   calibre-web:
     image: ${IMAGE:-lscr.io/linuxserver/calibre-web:latest}
     restart: unless-stopped
+    # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
+    # Upstream port reference: https://docs.linuxserver.io/images/docker-calibre-web/
     ports:
-      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8085}:8083"
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8085}:8083" # Developer container port: 8083/tcp
     security_opt:
       - no-new-privileges:true
     logging:

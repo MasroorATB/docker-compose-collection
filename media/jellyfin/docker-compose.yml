@@ -2,8 +2,10 @@ services:
   jellyfin:
     image: ${IMAGE:-jellyfin/jellyfin:latest}
     restart: unless-stopped
+    # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
+    # Upstream port reference: https://jellyfin.org/docs/general/installation/container/
     ports:
-      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8096}:8096"
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8096}:8096" # Developer container port: 8096/tcp
     security_opt:
       - no-new-privileges:true
     logging:
