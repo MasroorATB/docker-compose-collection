@@ -62,17 +62,9 @@ case "$stack_dir" in
 esac
 
 # Run cleanup on every exit, including startup failures and timeouts.
-# Capture the test result before cleanup changes the shell's exit status.
+# Bash preserves the original exit status when an EXIT trap returns normally.
 # A cleanup failure must also fail the job.
-trap '
-    test_status=$?
-    trap - EXIT
-    if ! docker compose down -v --remove-orphans; then
-        printf "Error: disposable stack cleanup failed.\n" >&2
-        test_status=1
-    fi
-    exit "$test_status"
-' EXIT
+trap 'if ! docker compose down -v --remove-orphans; then printf "Error: disposable stack cleanup failed.\\n" >&2; exit 1; fi' EXIT
 
 printf '==> Starting disposable stack: %s\n' "$stack_dir"
 docker compose pull
