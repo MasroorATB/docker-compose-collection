@@ -1,17 +1,60 @@
 #!/usr/bin/env bash
-# Trivy runs in a container without Docker socket access.
+# ==============================================================================
+# Run repository secret scanning and remote container image vulnerability scans.
+# Usage: bash scripts/security-ci.sh
+# Intended for CI or an isolated trusted environment.
+# Override TRIVY_IMAGE with a reviewed scanner image when needed.
+# ==============================================================================
 set -euo pipefail
-cd "$(dirname "$0")/.."
-scanner="${TRIVY_IMAGE:-aquasec/trivy:0.69.3}"
-docker pull "$scanner"
-docker run --rm -v "$PWD:/repo:ro" "$scanner" fs --scanners secret --exit-code 1 /repo
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
+
+SCANNER_IMAGE="${TRIVY_IMAGE:-aquasec/trivy:0.69.3}"
+
+# The scanner uses registry access, not a mounted Docker socket.
+printf '==> Pulling scanner image: %s\n' "$SCANNER_IMAGE"
+docker pull "$SCANNER_IMAGE"
+
 failed=0
-while IFS= read -r -d '' file; do
-  dir="$(dirname "$file")"
-  images="$(cd "$dir" && docker compose --env-file .env.example -f docker-compose.yml config --images)" || exit 1
-  while IFS= read -r image; do
-    [[ -n "$image" ]] || continue
-    docker run --rm "$scanner" image --image-src remote --scanners vuln --severity HIGH,CRITICAL --exit-code 1 "$image" || failed=1
-  done <<< "$images"
+
+# Mount the repository read-only. This checks files in the current checkout,
+# not every historical commit in Git.
+printf '\n==> Scanning repository files for secrets\n'
+if ! docker run --rm \
+    -v "$REPO_ROOT:/repo:ro" \
+    "$SCANNER_IMAGE" fs \
+    --scanners secret \
+    --exit-code 1 \
+    /repo; then
+    failed=1
+fi
+
+# Resolve the image references from each committed Compose template.
+while IFS= read -r -d '' compose_file; do
+    stack_dir="$(dirname "$compose_file")"
+
+    images="$(
+        cd "$stack_dir"
+        docker compose --env-file .env.example -f docker-compose.yml config --images
+    )"
+
+    while IFS= read -r image; do
+        [[ -n "$image" ]] || continue
+
+        printf '\n==> Scanning %s (%s)\n' "$image" "$stack_dir"
+
+        # Continue after a failed scan to collect findings across the collection.
+        if ! docker run --rm \
+            "$SCANNER_IMAGE" image \
+            --image-src remote \
+            --scanners vuln \
+            --severity HIGH,CRITICAL \
+            --exit-code 1 \
+            "$image"; then
+            failed=1
+        fi
+    done <<< "$images"
 done < <(find . -name docker-compose.yml -not -path './.git/*' -print0)
+
 exit "$failed"
