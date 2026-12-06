@@ -1,0 +1,202 @@
+[
+  {
+    "stack": "komga",
+    "host": 8080,
+    "target": 25600,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://komga.org/docs/installation/docker/"
+  },
+  {
+    "stack": "media/jellyfin",
+    "host": 8096,
+    "target": 8096,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://jellyfin.org/docs/general/installation/container/"
+  },
+  {
+    "stack": "media/audiobookshelf",
+    "host": 13378,
+    "target": 80,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://www.audiobookshelf.org/guides/docker-install/"
+  },
+  {
+    "stack": "media/navidrome",
+    "host": 4533,
+    "target": 4533,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://www.navidrome.org/docs/installation/docker/"
+  },
+  {
+    "stack": "monitoring/uptime-kuma",
+    "host": 3001,
+    "target": 3001,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://github.com/louislam/uptime-kuma"
+  },
+  {
+    "stack": "monitoring/grafana",
+    "host": 3000,
+    "target": 3000,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/"
+  },
+  {
+    "stack": "productivity/stirling-pdf",
+    "host": 8082,
+    "target": 8080,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://docs.stirlingpdf.com/"
+  },
+  {
+    "stack": "productivity/syncthing",
+    "host": 8384,
+    "target": 8384,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://github.com/syncthing/syncthing"
+  },
+  {
+    "stack": "productivity/syncthing",
+    "host": 22000,
+    "target": 22000,
+    "protocol": "tcp",
+    "purpose": "sync",
+    "source": "https://github.com/syncthing/syncthing"
+  },
+  {
+    "stack": "productivity/syncthing",
+    "host": 22000,
+    "target": 22000,
+    "protocol": "udp",
+    "purpose": "QUIC sync",
+    "source": "https://github.com/syncthing/syncthing"
+  },
+  {
+    "stack": "security/vaultwarden",
+    "host": 8222,
+    "target": 80,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://github.com/dani-garcia/vaultwarden/wiki"
+  },
+  {
+    "stack": "management/portainer",
+    "host": 9443,
+    "target": 9443,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://docs.portainer.io/start/install-ce/server/docker/linux"
+  },
+  {
+    "stack": "management/dozzle",
+    "host": 9999,
+    "target": 8080,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://dozzle.dev/"
+  },
+  {
+    "stack": "networking/nginx-proxy-manager",
+    "host": 8181,
+    "target": 81,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://nginxproxymanager.com/setup/"
+  },
+  {
+    "stack": "networking/nginx-proxy-manager",
+    "host": 80,
+    "target": 80,
+    "protocol": "tcp",
+    "purpose": "HTTP proxy",
+    "source": "https://nginxproxymanager.com/setup/"
+  },
+  {
+    "stack": "networking/nginx-proxy-manager",
+    "host": 443,
+    "target": 443,
+    "protocol": "tcp",
+    "purpose": "HTTPS proxy",
+    "source": "https://nginxproxymanager.com/setup/"
+  },
+  {
+    "stack": "development/gitea",
+    "host": 3005,
+    "target": 3000,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://docs.gitea.com/installation/install-with-docker"
+  },
+  {
+    "stack": "productivity/it-tools",
+    "host": 8083,
+    "target": 80,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://github.com/CorentinTh/it-tools"
+  },
+  {
+    "stack": "productivity/homepage",
+    "host": 3006,
+    "target": 3000,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://gethomepage.dev/installation/docker/"
+  },
+  {
+    "stack": "monitoring/prometheus",
+    "host": 9090,
+    "target": 9090,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://prometheus.io/docs/prometheus/latest/installation/"
+  },
+  {
+    "stack": "development/redis",
+    "host": 6379,
+    "target": 6379,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://hub.docker.com/_/redis"
+  },
+  {
+    "stack": "development/adminer",
+    "host": 8084,
+    "target": 8080,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://hub.docker.com/_/adminer"
+  },
+  {
+    "stack": "media/calibre-web",
+    "host": 8085,
+    "target": 8083,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://docs.linuxserver.io/images/docker-calibre-web/"
+  },
+  {
+    "stack": "wg-easy",
+    "host": 51821,
+    "target": 51821,
+    "protocol": "tcp",
+    "purpose": "primary",
+    "source": "https://wg-easy.github.io/wg-easy/"
+  },
+  {
+    "stack": "wg-easy",
+    "host": 51820,
+    "target": 51820,
+    "protocol": "udp",
+    "purpose": "VPN",
+    "source": "https://wg-easy.github.io/wg-easy/"
+  }
+]
