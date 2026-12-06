@@ -1,6 +1,10 @@
 name: Isolated application smoke tests
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/smoke-test.sh'
+      - '.github/workflows/smoke.yml'
 permissions:
   contents: read
 jobs:

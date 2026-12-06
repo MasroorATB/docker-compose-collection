@@ -1,6 +1,11 @@
 name: Security audit
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/security-ci.sh'
+      - 'scripts/scan-images.sh'
+      - '.github/workflows/security.yml'
   schedule:
     - cron: '23 9 * * 1'
 permissions:
@@ -15,3 +20,13 @@ jobs:
           persist-credentials: false
       - name: Scan repository and container images
         run: bash scripts/security-ci.sh
+      - name: Test local scanner wrapper
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/trivy-wrapper"
+          cat > "$RUNNER_TEMP/trivy-wrapper/trivy" <<'EOF'
+          #!/usr/bin/env bash
+          exec docker run --rm "${TRIVY_IMAGE:-aquasec/trivy:0.69.3}" "$@" --image-src remote
+          EOF
+          chmod +x "$RUNNER_TEMP/trivy-wrapper/trivy"
+          PATH="$RUNNER_TEMP/trivy-wrapper:$PATH" bash scripts/scan-images.sh
