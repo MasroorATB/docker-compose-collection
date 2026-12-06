@@ -1,23 +1,41 @@
+# redis | Docker Compose v2
+# Deployment instructions: README.md | Local overrides: .env.example
+# Port registry: ../../docs/ports.md
+
 services:
   redis:
+
+    # Container image; set IMAGE in .env to a tested tag or digest.
     image: ${IMAGE:-redis:7-alpine}
+
+    # Restart policy.
     restart: unless-stopped
     # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
     # Upstream port reference: https://hub.docker.com/_/redis
     ports:
       - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-6379}:6379" # Developer container port: 6379/tcp
+
+    # Container security settings.
     security_opt:
       - no-new-privileges:true
+
+    # Bounded Docker logs.
     logging:
       driver: json-file
       options:
         max-size: "10m"
         max-file: "3"
     # Password is stored in a local Redis configuration file, never in Compose or Git.
+
+    # Persistent storage and host mounts; review ownership before deployment.
     volumes:
       - ./data:/data
       - ./secrets/redis.conf:/run/redis/redis.conf:ro
+
+    # Application startup arguments.
     command: ["redis-server", "/run/redis/redis.conf", "--appendonly", "yes"]
+
+    # Container health probe.
     healthcheck:
       test: ["CMD-SHELL", "redis-cli ping 2>&1 | grep -q NOAUTH"]
       interval: 30s

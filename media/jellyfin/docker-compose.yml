@@ -1,18 +1,32 @@
+# jellyfin | Docker Compose v2
+# Deployment instructions: README.md | Local overrides: .env.example
+# Port registry: ../../docs/ports.md
+
 services:
   jellyfin:
+
+    # Container image; set IMAGE in .env to a tested tag or digest.
     image: ${IMAGE:-jellyfin/jellyfin:latest}
+
+    # Restart policy.
     restart: unless-stopped
     # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
     # Upstream port reference: https://jellyfin.org/docs/general/installation/container/
     ports:
       - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8096}:8096" # Developer container port: 8096/tcp
+
+    # Container security settings.
     security_opt:
       - no-new-privileges:true
+
+    # Bounded Docker logs.
     logging:
       driver: json-file
       options:
         max-size: "10m"
         max-file: "3"
+
+    # Persistent storage and host mounts; review ownership before deployment.
     volumes:
       - ./config:/config
       - ./cache:/cache
