@@ -2,8 +2,10 @@ services:
   komga:
     image: ${IMAGE:-gotson/komga:latest}
     restart: unless-stopped
+    # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
+    # Upstream port reference: https://komga.org/docs/installation/docker/
     ports:
-      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8080}:25600"
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8080}:25600" # Developer container port: 25600/tcp
     security_opt:
       - no-new-privileges:true
     logging:

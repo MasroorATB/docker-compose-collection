@@ -2,8 +2,10 @@ services:
   portainer:
     image: ${IMAGE:-portainer/portainer-ce:lts}
     restart: unless-stopped
+    # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
+    # Upstream port reference: https://docs.portainer.io/start/install-ce/server/docker/linux
     ports:
-      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-9443}:9443"
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-9443}:9443" # Developer container port: 9443/tcp
     security_opt:
       - no-new-privileges:true
     logging:

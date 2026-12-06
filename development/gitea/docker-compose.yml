@@ -2,8 +2,10 @@ services:
   gitea:
     image: ${IMAGE:-gitea/gitea:latest}
     restart: unless-stopped
+    # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
+    # Upstream port reference: https://docs.gitea.com/installation/install-with-docker
     ports:
-      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-3005}:3000"
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-3005}:3000" # Developer container port: 3000/tcp
     security_opt:
       - no-new-privileges:true
     logging:

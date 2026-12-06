@@ -2,10 +2,12 @@ services:
   syncthing:
     image: ${IMAGE:-syncthing/syncthing:latest}
     restart: unless-stopped
+    # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
+    # Upstream port reference: https://docs.syncthing.net/users/firewall.html
     ports:
-      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8384}:8384"
-      - "${SYNC_BIND_IP:-127.0.0.1}:22000:22000/tcp"
-      - "${SYNC_BIND_IP:-127.0.0.1}:22000:22000/udp"
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8384}:8384" # Developer container port: 8384/tcp
+      - "${SYNC_BIND_IP:-127.0.0.1}:22000:22000/tcp" # Developer container port: 22000/tcp
+      - "${SYNC_BIND_IP:-127.0.0.1}:22000:22000/udp" # Developer container port: 22000/udp
     security_opt:
       - no-new-privileges:true
     logging:

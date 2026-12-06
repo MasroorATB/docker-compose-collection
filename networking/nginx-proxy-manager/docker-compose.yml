@@ -2,10 +2,12 @@ services:
   nginx-proxy-manager:
     image: ${IMAGE:-jc21/nginx-proxy-manager:latest}
     restart: unless-stopped
+    # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
+    # Upstream port reference: https://nginxproxymanager.com/setup/
     ports:
-      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8181}:81"
-      - "${PROXY_BIND_IP:-127.0.0.1}:80:80"
-      - "${PROXY_BIND_IP:-127.0.0.1}:443:443"
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8181}:81" # Developer container port: 81/tcp
+      - "${PROXY_BIND_IP:-127.0.0.1}:80:80" # Developer container port: 80/tcp
+      - "${PROXY_BIND_IP:-127.0.0.1}:443:443" # Developer container port: 443/tcp
     security_opt:
       - no-new-privileges:true
     logging:
