@@ -2,6 +2,10 @@
 
 Independent self-hosting templates. Docker Compose v2 required. Templates are not runtime-certified; review upstream docs before deployment. All management ports bind to loopback by default; WireGuard UDP is intentionally published.
 
+## Documentation wiki
+
+[Open the wiki](wiki/README.md) for setup guides, networking, security, backups, troubleshooting and individual application handbooks. The wiki is maintained alongside the Compose files.
+
 ## Port allocation
 
 All published host port/protocol mappings are coordinated in the [central port registry](docs/ports.md). The registry also documents upstream container ports and secondary ports. Run `python3 scripts/check-ports.py` before deploying to check local overrides, or `python3 scripts/check-ports.py --examples` to check committed defaults. TCP and UDP are separate protocols.
