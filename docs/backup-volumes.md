@@ -1,0 +1,3 @@
+# Named volume backups
+
+Stop the application and ensure no other container writes to the named volume. Inspect the actual volume name using docker volume ls and docker volume inspect; Compose prefixes names by project. Use a trusted local backup tool or snapshot. For a portable archive on a Linux Docker host, mount the named volume read-only into a trusted utility image and stream tar output to a new protected file, outside the repository. Do not back up live database files; use the database's documented consistent dump or offline procedure. Restore into a new empty volume in an isolated test project, verify permissions and application data, then plan production cutover. Never overwrite a live volume. Encrypt archives at rest, verify checksums and maintain retention.

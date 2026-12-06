@@ -1,0 +1,18 @@
+name: Isolated application smoke tests
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        stack: ['komga', 'media/jellyfin', 'media/audiobookshelf', 'media/navidrome', 'media/calibre-web', 'management/portainer', 'management/dozzle', 'monitoring/uptime-kuma', 'monitoring/grafana', 'monitoring/prometheus', 'networking/nginx-proxy-manager', 'wg-easy', 'productivity/homepage', 'productivity/syncthing', 'productivity/stirling-pdf', 'productivity/it-tools', 'security/vaultwarden', 'development/gitea', 'development/adminer', 'development/redis']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash scripts/smoke-test.sh "${{ matrix.stack }}"

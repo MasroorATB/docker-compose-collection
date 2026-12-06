@@ -1,15 +1,15 @@
-# Audit and deployment status
+# Audit status
 
-Configuration validation is not runtime certification. The repository uses loopback management bindings, rolling logs and an explicit port registry. Redis requires a locally generated password file. Never publish Redis or Docker socket-based management tools to the public internet.
+- Configuration and port registry validation: previous main checks passed.
+- Security scanning: scheduled and manual CI workflow added; actual results must be reviewed.
+- Runtime smoke tests: manual isolated matrix added; feature tests still required.
+- External link checking: scheduled and manual workflow added; links not yet certified.
+- Redis authentication and initial account setup: documented.
+- Docker socket exposure: privileged access remains necessary for existing management templates; see [socket security](docker-socket.md).
+- Image inventory and digest pinning process: see [image versions](image-versions.md). Floating defaults remain until verified pins are available.
+- Named volume backup guidance: see [volume backups](backup-volumes.md); no universal database backup is promised.
+- Official logos: illustrative icons retained pending asset and licensing review.
+- Repository visibility: owner must change manually if integration does not support settings writes.
+- Application-specific health checks and full runtime feature tests remain outstanding.
 
-## Outstanding checks
-
-- Repository visibility: owner must change in GitHub settings if the integration lacks administration writes.
-- Pin image versions/digests after successful testing; floating tags remain in templates.
-- Run image vulnerability scans and smoke tests on an isolated host before production.
-- Portainer and Dozzle retain privileged Docker socket access; read-only mounting does not make Docker API read-only. Restrict access to trusted administrators; consider a separately reviewed socket proxy or isolated host.
-- Application-specific health checks require testing against each actual image; Redis is the first explicit check.
-- Official logo licensing and external link reachability require independent review.
-- Named volume and application-consistent database backup tooling require dedicated procedures.
-
-See [security](security.md), [backups](backups.md), [ports](ports.md).
+See [runtime testing](runtime-testing.md), [security](security.md), [backups](backups.md), [ports](ports.md).

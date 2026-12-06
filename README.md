@@ -67,6 +67,8 @@ Select an application name for local installation instructions. Project links le
 
 ## Audit and maintenance
 
+Scheduled security and external-link workflows and a manually triggered isolated smoke-test matrix are available in GitHub Actions. See [runtime testing](docs/runtime-testing.md), [image version management](docs/image-versions.md), [Docker socket security](docs/docker-socket.md) and [named volume backups](docs/backup-volumes.md).
+
 See [audit status](docs/audit.md). Run `bash scripts/validate.sh` for Compose and catalog checks. Optional local image vulnerability scanning: `bash scripts/scan-images.sh` (requires Trivy). Offline bind-directory backup helper: `bash scripts/backup-bind.sh STACK_DIR /absolute/path/outside/repo/archive.tar.gz` (not for named volumes or external databases). Redis requires initial password setup as documented in its README.
 
 ## Quick start

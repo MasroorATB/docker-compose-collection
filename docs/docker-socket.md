@@ -1,0 +1,3 @@
+# Docker socket security
+
+Portainer requires privileged Docker API access for container management. Dozzle reads container logs and metadata; mounting docker.sock read-only does NOT restrict Docker API calls. Neither stack should be accessible to untrusted users. Keep the loopback binding and use authenticated TLS or SSH access. Use a dedicated Docker host for sensitive workloads. A socket proxy is not a complete security boundary; configure only documented necessary endpoints, never publish its API port, and test functionality before replacing the existing mount. Avoid privileged mode, disable remote unauthenticated Docker TCP access and audit administrators.
