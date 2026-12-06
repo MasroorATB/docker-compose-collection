@@ -16,7 +16,7 @@ if [[ "$stack" == development/redis ]]; then
   (umask 077; printf 'requirepass %s\n' "$(openssl rand -hex 32)" > secrets/redis.conf)
   chmod 644 secrets/redis.conf
 fi
-if [[ "$stack" == komga ]]; then
+if [[ "$stack" == media/komga ]]; then
   mkdir -p config books
   sudo chown -R 1000:1000 config books
 fi

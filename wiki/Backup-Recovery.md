@@ -10,7 +10,7 @@ Inventory bind mounts, named volumes, external databases, secrets and the image 
 
 The included helper backs up a stopped stack directory only:
 ```sh
-bash scripts/backup-bind.sh komga /mnt/backups/komga.tar.gz
+bash scripts/backup-bind.sh media/komga /mnt/backups/komga.tar.gz
 ```
 Run from repository root; destination must be a new absolute path outside the repository. It does not include named volumes or external bind paths/databases. Archives can contain secrets: encrypt them and restrict access.
 

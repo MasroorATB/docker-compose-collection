@@ -25,7 +25,7 @@ Review the upstream documentation, image version, storage ownership and network 
 
 From the repository root:
 ```sh
-cd wg-easy
+cd networking/wg-easy
 # Create .env from .env.example if needed, then review the settings.
 docker compose config -q
 docker compose pull

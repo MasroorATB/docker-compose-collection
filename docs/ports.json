@@ -1,6 +1,6 @@
 [
   {
-    "stack": "komga",
+    "stack": "media/komga",
     "host": 8080,
     "target": 25600,
     "protocol": "tcp",
@@ -184,7 +184,7 @@
     "source": "https://docs.linuxserver.io/images/docker-calibre-web/"
   },
   {
-    "stack": "wg-easy",
+    "stack": "networking/wg-easy",
     "host": 51821,
     "target": 51821,
     "protocol": "tcp",
@@ -192,7 +192,7 @@
     "source": "https://wg-easy.github.io/wg-easy/"
   },
   {
-    "stack": "wg-easy",
+    "stack": "networking/wg-easy",
     "host": 51820,
     "target": 51820,
     "protocol": "udp",

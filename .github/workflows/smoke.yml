@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stack: ['komga', 'media/jellyfin', 'media/audiobookshelf', 'media/navidrome', 'media/calibre-web', 'management/portainer', 'management/dozzle', 'monitoring/uptime-kuma', 'monitoring/grafana', 'monitoring/prometheus', 'networking/nginx-proxy-manager', 'wg-easy', 'productivity/homepage', 'productivity/syncthing', 'productivity/stirling-pdf', 'productivity/it-tools', 'security/vaultwarden', 'development/gitea', 'development/adminer', 'development/redis']
+        stack: ['media/komga', 'media/jellyfin', 'media/audiobookshelf', 'media/navidrome', 'media/calibre-web', 'management/portainer', 'management/dozzle', 'monitoring/uptime-kuma', 'monitoring/grafana', 'monitoring/prometheus', 'networking/nginx-proxy-manager', 'networking/wg-easy', 'productivity/homepage', 'productivity/syncthing', 'productivity/stirling-pdf', 'productivity/it-tools', 'security/vaultwarden', 'development/gitea', 'development/adminer', 'development/redis']
     steps:
       - uses: actions/checkout@v7
         with:

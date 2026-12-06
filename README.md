@@ -2,6 +2,23 @@
 
 Independent self-hosting templates. Docker Compose v2 required. Templates are not runtime-certified; review upstream docs before deployment. All management ports bind to loopback by default; WireGuard UDP is intentionally published.
 
+## Repository navigation
+
+| Directory | Contents |
+|---|---|
+| [development](development/README.md) | 3 application stacks |
+| [management](management/README.md) | 2 application stacks |
+| [media](media/README.md) | 5 application stacks |
+| [monitoring](monitoring/README.md) | 3 application stacks |
+| [networking](networking/README.md) | 2 application stacks |
+| [productivity](productivity/README.md) | 4 application stacks |
+| [security](security/README.md) | 1 application stacks |
+| [wiki](wiki/README.md) | Operator handbook and application guides |
+| [docs](docs/README.md) | Technical references and registries |
+| [scripts](scripts/README.md) | Validation and maintenance tooling |
+
+See [repository layout and migration](docs/repository-layout.md) for the former Komga and WG-Easy paths.
+
 ## Documentation wiki
 
 [Open the wiki](wiki/README.md) for setup guides, networking, security, backups, troubleshooting and individual application handbooks. The wiki is maintained alongside the Compose files.
@@ -18,7 +35,7 @@ Select an application name for local installation instructions. Project links le
 
 | Service | What it does | Host → container | Upstream |
 |---|---|---|---|
-| 📚 **[Komga](komga/README.md)** | Digital library server for comics, manga and ebooks, with browser reading and reading-progress tracking. | `8080 → 25600` | [Project](https://komga.org/) · [Source](https://github.com/gotson/komga) |
+| 📚 **[Komga](media/komga/README.md)** | Digital library server for comics, manga and ebooks, with browser reading and reading-progress tracking. | `8080 → 25600` | [Project](https://komga.org/) · [Source](https://github.com/gotson/komga) |
 | 🎬 **[Jellyfin](media/jellyfin/README.md)** | Stream your own movies, TV shows and music to compatible clients. | `8096 → 8096` | [Project](https://jellyfin.org/) · [Source](https://github.com/jellyfin/jellyfin) |
 | 🎧 **[Audiobookshelf](media/audiobookshelf/README.md)** | Organize and stream audiobooks and podcasts, with listening progress. | `13378 → 80` | [Project](https://www.audiobookshelf.org/) · [Source](https://github.com/advplyr/audiobookshelf) |
 | 🎵 **[Navidrome](media/navidrome/README.md)** | Personal music streaming server compatible with Subsonic clients. | `4533 → 4533` | [Project](https://www.navidrome.org/) · [Source](https://github.com/navidrome/navidrome) |
@@ -44,7 +61,7 @@ Select an application name for local installation instructions. Project links le
 | Service | What it does | Host → container | Upstream |
 |---|---|---|---|
 | 🌐 **[Nginx Proxy Manager](networking/nginx-proxy-manager/README.md)** | Manage reverse proxy hosts, redirects and TLS certificates through a web UI. | `8181 → 81`<br>`80 → 80`<br>`443 → 443` | [Project](https://nginxproxymanager.com/) · [Source](https://github.com/NginxProxyManager/nginx-proxy-manager) |
-| 🔒 **[WG-Easy](wg-easy/README.md)** | Manage a WireGuard VPN server and client configurations through a web interface. | `51821 → 51821`<br>`51820 → 51820/udp` | [Project](https://wg-easy.github.io/wg-easy/) · [Source](https://github.com/wg-easy/wg-easy) |
+| 🔒 **[WG-Easy](networking/wg-easy/README.md)** | Manage a WireGuard VPN server and client configurations through a web interface. | `51821 → 51821`<br>`51820 → 51820/udp` | [Project](https://wg-easy.github.io/wg-easy/) · [Source](https://github.com/wg-easy/wg-easy) |
 
 ### Productivity
 

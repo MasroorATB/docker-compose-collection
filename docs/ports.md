@@ -4,7 +4,7 @@ Host ports are unique across stacks per protocol, regardless of bind address. Ex
 
 | Stack | Host port | Developer container port | Protocol | Purpose | Upstream reference |
 |---|---:|---:|---|---|---|
-| komga | 8080 | 25600 | tcp | primary | [Docs](https://komga.org/docs/installation/docker/) |
+| media/komga | 8080 | 25600 | tcp | primary | [Docs](https://komga.org/docs/installation/docker/) |
 | media/jellyfin | 8096 | 8096 | tcp | primary | [Docs](https://jellyfin.org/docs/general/installation/container/) |
 | media/audiobookshelf | 13378 | 80 | tcp | primary | [Docs](https://www.audiobookshelf.org/guides/docker-install/) |
 | media/navidrome | 4533 | 4533 | tcp | primary | [Docs](https://www.navidrome.org/docs/installation/docker/) |
@@ -27,7 +27,7 @@ Host ports are unique across stacks per protocol, regardless of bind address. Ex
 | development/redis | 6379 | 6379 | tcp | primary | [Docs](https://hub.docker.com/_/redis) |
 | development/adminer | 8084 | 8080 | tcp | primary | [Docs](https://hub.docker.com/_/adminer) |
 | media/calibre-web | 8085 | 8083 | tcp | primary | [Docs](https://docs.linuxserver.io/images/docker-calibre-web/) |
-| wg-easy | 51821 | 51821 | tcp | primary | [Docs](https://wg-easy.github.io/wg-easy/) |
-| wg-easy | 51820 | 51820 | udp | VPN | [Docs](https://wg-easy.github.io/wg-easy/) |
+| networking/wg-easy | 51821 | 51821 | tcp | primary | [Docs](https://wg-easy.github.io/wg-easy/) |
+| networking/wg-easy | 51820 | 51820 | udp | VPN | [Docs](https://wg-easy.github.io/wg-easy/) |
 
 Run `python3 scripts/check-ports.py --examples` to validate defaults or `python3 scripts/check-ports.py` to validate local .env overrides before deploying. Existing host services are not checked; inspect with `ss -lntup` on Linux. Do not change loopback bindings without reviewing security.
