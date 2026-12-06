@@ -1,0 +1,17 @@
+services:
+  homepage:
+    image: ${IMAGE:-ghcr.io/gethomepage/homepage:latest}
+    restart: unless-stopped
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-3006}:3000"
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    volumes:
+      - ./config:/app/config
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: ${HOMEPAGE_ALLOWED_HOSTS:-localhost:3006}

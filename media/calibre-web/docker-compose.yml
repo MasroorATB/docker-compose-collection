@@ -1,0 +1,20 @@
+services:
+  calibre-web:
+    image: ${IMAGE:-lscr.io/linuxserver/calibre-web:latest}
+    restart: unless-stopped
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8085}:8083"
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    volumes:
+      - ./config:/config
+      - ./books:/books
+    environment:
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      TZ: ${TZ:-America/Toronto}

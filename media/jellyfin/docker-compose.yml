@@ -1,0 +1,17 @@
+services:
+  jellyfin:
+    image: ${IMAGE:-jellyfin/jellyfin:latest}
+    restart: unless-stopped
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-8096}:8096"
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    volumes:
+      - ./config:/config
+      - ./cache:/cache
+      - ./media:/media:ro

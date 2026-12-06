@@ -1,0 +1,3 @@
+# Cloudflare and reverse proxy
+
+Use DNS-only for WireGuard UDP; standard Cloudflare proxy and Tunnel serve supported HTTP(S) applications, not arbitrary WireGuard UDP. For web applications use a trusted reverse proxy or Cloudflare Tunnel running on the host (or a shared Docker network with correct service DNS). Loopback inside a container is not host loopback. Set Full (strict) TLS when using proxied origins, valid origin certificates, access policies for admin apps and application authentication. Never expose raw admin ports. Review Cloudflare limits and terms for media/file services; a VPN may be more appropriate.

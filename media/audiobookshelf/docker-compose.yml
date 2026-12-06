@@ -1,0 +1,18 @@
+services:
+  audiobookshelf:
+    image: ${IMAGE:-ghcr.io/advplyr/audiobookshelf:latest}
+    restart: unless-stopped
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${HOST_PORT:-13378}:80"
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    volumes:
+      - ./config:/config
+      - ./metadata:/metadata
+      - ./audiobooks:/audiobooks:ro
+      - ./podcasts:/podcasts
