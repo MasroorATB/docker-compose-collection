@@ -1,10 +1,10 @@
-# Networking applications
+# Networking
 
-[Repository home](../README.md) · [Wiki](../wiki/README.md) · [Port registry](../docs/ports.md)
+Keep both admin pages private. Proxy web traffic and WireGuard UDP use separate listeners. Check [all published ports](../docs/ports.md) before configuring forwarding.
 
-| Service | Description | Host ports | Project |
-|---|---|---|---|
-| 🌐 [Nginx Proxy Manager](nginx-proxy-manager/README.md) | Manage reverse proxy hosts, redirects and TLS certificates through a web UI. | 8181/tcp, 80/tcp, 443/tcp | [Upstream](https://nginxproxymanager.com/) |
-| 🔒 [WG-Easy](wg-easy/README.md) | Manage a WireGuard VPN server and client configurations through a web interface. | 51821/tcp, 51820/udp | [Upstream](https://wg-easy.github.io/wg-easy/) |
+| App | Main host port | Storage on the host |
+|---|---:|---|
+| [Nginx Proxy Manager](nginx-proxy-manager/README.md) | 8181 | `./data`, `./letsencrypt` |
+| [WG-Easy](wg-easy/README.md) | 51821 | `./wireguard` |
 
-Deploy individual stacks from their own directories. Review prerequisites, security and storage before starting.
+[All apps](../README.md#applications) · [Storage and permissions](../wiki/Storage.md) · [Port registry](../docs/ports.md)

@@ -1,10 +1,10 @@
-# Management applications
+# Management
 
-[Repository home](../README.md) · [Wiki](../wiki/README.md) · [Port registry](../docs/ports.md)
+Both apps can reach the [Docker socket](../docs/docker-socket.md). Restrict them to trusted host administrators.
 
-| Service | Description | Host ports | Project |
-|---|---|---|---|
-| 🐳 [Portainer](portainer/README.md) | Web management interface for Docker containers, images, volumes and stacks. | 9443/tcp | [Upstream](https://www.portainer.io/) |
-| 📋 [Dozzle](dozzle/README.md) | Lightweight web interface for viewing and searching container logs in real time. | 9999/tcp | [Upstream](https://dozzle.dev/) |
+| App | Main host port | Storage on the host |
+|---|---:|---|
+| [Portainer](portainer/README.md) | 9443 | `portainer-data` |
+| [Dozzle](dozzle/README.md) | 9999 | No app data mount |
 
-Deploy individual stacks from their own directories. Review prerequisites, security and storage before starting.
+[All apps](../README.md#applications) · [Storage and permissions](../wiki/Storage.md) · [Port registry](../docs/ports.md)

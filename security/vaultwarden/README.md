@@ -1,23 +1,25 @@
-# vaultwarden
+# Vaultwarden
 
-Category: Security. Upstream: https://github.com/dani-garcia/vaultwarden/wiki
+Unofficial Bitwarden-compatible password vault server written in Rust.
 
-## Deploy
+[All apps](../../README.md#applications) · [Compose file](docker-compose.yml) · [Settings](.env.example) · [Upstream guide](https://github.com/dani-garcia/vaultwarden/wiki) · [Project](https://github.com/dani-garcia/vaultwarden)
 
-From this directory, copy .env.example to .env, review settings, create bind directories with appropriate ownership (do not chmod 777), then run:
+## Before you start
 
-```sh
-docker compose config -q
-docker compose pull
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100
-```
+Prepare writable `./data` and a trusted HTTPS proxy. Replace `DOMAIN=https://vault.example.invalid` with the exact HTTPS URL clients will use. The loopback port is the proxy backend. Keep access private during provisioning.
 
-Local port: 8222. For remote administration, use an SSH tunnel or trusted HTTPS proxy. Configure trusted HTTPS and DOMAIN before use; temporarily enable signups only for initial account creation, then disable.
+| Host path or volume | Container path | Access |
+|---|---|---|
+| `./data` | `/data` | Read/write |
 
-## Maintenance
+## Start and verify
 
-Read upstream release notes, back up all persistent storage and .env securely, then pull and recreate. For database-backed apps use upstream-consistent backup procedures. Restore to a test instance first. Never use down -v unless intentional data deletion is desired. See [security guide](../../docs/security.md).
+From `security/vaultwarden`, [review the settings and start the stack](../../docs/installation.md#start-the-stack). Default access is HTTPS at your configured `DOMAIN` (backend `127.0.0.1:8222`).
 
-Template only: runtime deployment has not been tested.
+Registration starts closed. For a fresh instance without invitations, restrict access to yourself, set `SIGNUPS_ALLOWED=true`, run `docker compose up -d` and create your account. Immediately set it back to `false` and run `docker compose up -d` again. Confirm new registrations are blocked before allowing other users. Sync a harmless test item between two clients.
+
+## Troubleshooting
+
+Check the certificate, `DOMAIN` and proxy headers if clients cannot sign in. Check WebSocket forwarding for live sync problems. Protect the entire data directory, including keys, database and attachments.
+
+[Read the logs](../../wiki/Troubleshooting.md) · [Back up this stack](../../docs/backups.md) · [Update safely](../../docs/maintenance.md)

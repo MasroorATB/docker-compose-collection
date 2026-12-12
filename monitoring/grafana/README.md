@@ -1,23 +1,25 @@
-# grafana
+# Grafana
 
-Category: Monitoring. Upstream: https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/
+Create dashboards and visualize metrics and other data from connected sources.
 
-## Deploy
+[All apps](../../README.md#applications) · [Compose file](docker-compose.yml) · [Settings](.env.example) · [Upstream guide](https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/) · [Project](https://grafana.com/oss/grafana/) · [Source](https://github.com/grafana/grafana)
 
-From this directory, copy .env.example to .env, review settings, create bind directories with appropriate ownership (do not chmod 777), then run:
+## Before you start
 
-```sh
-docker compose config -q
-docker compose pull
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100
-```
+Settings and dashboards live in a [named volume](../../docs/backup-volumes.md). Choose a data source reachable from Grafana. To use this collection’s Prometheus stack, [connect the two projects](../../wiki/Networking.md) first.
 
-Local port: 3000. For remote administration, use an SSH tunnel or trusted HTTPS proxy. Change initial administrator credentials immediately.
+| Host path or volume | Container path | Access |
+|---|---|---|
+| `grafana-data` (named volume) | `/var/lib/grafana` | Read/write |
 
-## Maintenance
+## Start and verify
 
-Read upstream release notes, back up all persistent storage and .env securely, then pull and recreate. For database-backed apps use upstream-consistent backup procedures. Restore to a test instance first. Never use down -v unless intentional data deletion is desired. See [security guide](../../docs/security.md).
+From `monitoring/grafana`, [review the settings and start the stack](../../docs/installation.md#start-the-stack). Default access is `http://127.0.0.1:3000`.
 
-Template only: runtime deployment has not been tested.
+Change the initial administrator password. Add your data source and test it. For Prometheus, graph `up` and save the panel. Confirm the dashboard survives a restart.
+
+## Troubleshooting
+
+A URL that works in your browser may fail inside Grafana. Check DNS and the destination port from the container network. `localhost:9090` would point to Grafana itself.
+
+[Read the logs](../../wiki/Troubleshooting.md) · [Back up this stack](../../docs/backups.md) · [Update safely](../../docs/maintenance.md)

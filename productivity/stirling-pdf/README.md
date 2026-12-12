@@ -1,23 +1,26 @@
-# stirling-pdf
+# Stirling PDF
 
-Category: Productivity. Upstream: https://docs.stirlingpdf.com/
+Browser-based PDF tools for merging, splitting, converting and editing documents.
 
-## Deploy
+[All apps](../../README.md#applications) · [Compose file](docker-compose.yml) · [Settings](.env.example) · [Upstream guide](https://docs.stirlingpdf.com/) · [Project](https://www.stirlingpdf.com/) · [Source](https://github.com/Stirling-Tools/Stirling-PDF)
 
-From this directory, copy .env.example to .env, review settings, create bind directories with appropriate ownership (do not chmod 777), then run:
+## Before you start
 
-```sh
-docker compose config -q
-docker compose pull
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100
-```
+Prepare writable `./configs` and `./trainingData`. The latter is mounted over the OCR language data directory. Review authentication, file retention and access controls before processing private documents.
 
-Local port: 8082. For remote administration, use an SSH tunnel or trusted HTTPS proxy. Complete upstream first-run setup before allowing access.
+| Host path or volume | Container path | Access |
+|---|---|---|
+| `./configs` | `/configs` | Read/write |
+| `./trainingData` | `/usr/share/tessdata` | Read/write |
 
-## Maintenance
+## Start and verify
 
-Read upstream release notes, back up all persistent storage and .env securely, then pull and recreate. For database-backed apps use upstream-consistent backup procedures. Restore to a test instance first. Never use down -v unless intentional data deletion is desired. See [security guide](../../docs/security.md).
+From `productivity/stirling-pdf`, [review the settings and start the stack](../../docs/installation.md#start-the-stack). Default access is `http://127.0.0.1:8082`.
 
-Template only: runtime deployment has not been tested.
+Merge two non-sensitive one-page PDFs. Download the result and confirm that both pages appear in the selected order.
+
+## Troubleshooting
+
+If OCR fails, check the required language files under `./trainingData`. If only large files fail, compare proxy upload limits, memory use and free disk space.
+
+[Read the logs](../../wiki/Troubleshooting.md) · [Back up this stack](../../docs/backups.md) · [Update safely](../../docs/maintenance.md)

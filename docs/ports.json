@@ -189,7 +189,7 @@
     "target": 51821,
     "protocol": "tcp",
     "purpose": "primary",
-    "source": "https://wg-easy.github.io/wg-easy/"
+    "source": "https://wg-easy.github.io/wg-easy/latest/getting-started/"
   },
   {
     "stack": "networking/wg-easy",
@@ -197,6 +197,6 @@
     "target": 51820,
     "protocol": "udp",
     "purpose": "VPN",
-    "source": "https://wg-easy.github.io/wg-easy/"
+    "source": "https://wg-easy.github.io/wg-easy/latest/getting-started/"
   }
 ]

@@ -1,35 +1,48 @@
-# redis
+# Redis
 
-Category: Development. Upstream: https://hub.docker.com/_/redis
+In-memory data store for caching, data structures and messaging.
 
-## Deploy
+[All apps](../../README.md#applications) · [Compose file](docker-compose.yml) · [Settings](.env.example) · [Upstream guide](https://hub.docker.com/_/redis) · [Project](https://redis.io/) · [Source](https://github.com/redis/redis)
 
-Before starting, generate a private Redis configuration on the host (Linux/macOS shell). Run these commands once from this directory; do not overwrite an existing credential:
+## Before you start
 
-```sh
-umask 077
-mkdir -p secrets
-( set -C; printf 'requirepass %s\n' "$(openssl rand -hex 32)" > secrets/redis.conf )
-chmod 644 secrets/redis.conf
-chmod 700 secrets
+Use a trusted private host. This service speaks Redis over TCP without TLS. Prepare writable `./data`. The server starts with append-only persistence and needs a **file** at `./secrets/redis.conf` before Compose runs.
+
+For a fresh install, run this once from `development/redis` with OpenSSL installed. If you already have a configuration, keep it and verify the container can read it.
+
+```bash
+(
+  set -eC
+  umask 077
+  mkdir -m 700 secrets
+  password=$(openssl rand -hex 32)
+  printf 'requirepass %s\n' "$password" > secrets/redis.conf
+  chmod 644 secrets/redis.conf
+)
 ```
 
-The file must be readable by the Redis container user; the parent directory restricts host access. Back up the file securely. Existing clients must be updated to authenticate. The healthcheck verifies unauthenticated access is rejected; test authenticated reads and writes separately. Never expose Redis publicly.
+The private directory limits host access while the container reads the single mounted file. If `secrets` exists, the block stops. Inspect it before proceeding. Keep an encrypted copy of the configuration and store the generated password in your password manager. Never paste it into a shell command.
 
-From this directory, copy .env.example to .env, review settings, create bind directories with appropriate ownership (do not chmod 777), then run:
+| Host path or volume | Container path | Access |
+|---|---|---|
+| `./data` | `/data` | Read/write |
+| `./secrets/redis.conf` | `/run/redis/redis.conf` | Read only |
 
-```sh
-docker compose config -q
-docker compose pull
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100
+## Start and verify
+
+From `development/redis`, [review the settings and start the stack](../../docs/installation.md#start-the-stack). Default access is Redis TCP at `127.0.0.1:6379`.
+
+Run both commands from this folder. The first should return `NOAUTH`. At the second prompt, enter the generated password and expect `PONG`.
+
+```bash
+docker compose exec redis redis-cli ping
+docker compose exec redis redis-cli --askpass ping
 ```
 
-Local port: 6379. Use an SSH tunnel for remote administration; Redis is not an HTTP service. Authentication is required, but traffic is not encrypted by default. Local trusted development only.
+The health check confirms only that Redis rejects unauthenticated clients. In a disposable instance, write a test key with an authenticated client, restart and read it back.
 
-## Maintenance
+## Troubleshooting
 
-Read upstream release notes, back up all persistent storage and .env securely, then pull and recreate. For database-backed apps use upstream-consistent backup procedures. Restore to a test instance first. Never use down -v unless intentional data deletion is desired. See [security guide](../../docs/security.md).
+For a startup error, confirm `test -f secrets/redis.conf` succeeds and inspect permissions on the file and `./data`. For client errors, confirm the client uses the same password.
 
-Template only: runtime deployment has not been tested.
+[Read the logs](../../wiki/Troubleshooting.md) · [Back up this stack](../../docs/backups.md) · [Update safely](../../docs/maintenance.md)

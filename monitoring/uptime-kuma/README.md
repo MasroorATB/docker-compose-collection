@@ -1,23 +1,25 @@
-# uptime-kuma
+# Uptime Kuma
 
-Category: Monitoring. Upstream: https://github.com/louislam/uptime-kuma
+Monitor service availability and receive alerts when endpoints fail.
 
-## Deploy
+[All apps](../../README.md#applications) · [Compose file](docker-compose.yml) · [Settings](.env.example) · [Upstream guide](https://github.com/louislam/uptime-kuma)
 
-From this directory, copy .env.example to .env, review settings, create bind directories with appropriate ownership (do not chmod 777), then run:
+## Before you start
 
-```sh
-docker compose config -q
-docker compose pull
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100
-```
+Prepare writable `./data`. Pick a test URL reachable from inside the container. A service on the host’s loopback address needs a [network path](../../wiki/Networking.md) before Kuma can monitor it.
 
-Local port: 3001. For remote administration, use an SSH tunnel or trusted HTTPS proxy. Complete upstream first-run setup before allowing access.
+| Host path or volume | Container path | Access |
+|---|---|---|
+| `./data` | `/app/data` | Read/write |
 
-## Maintenance
+## Start and verify
 
-Read upstream release notes, back up all persistent storage and .env securely, then pull and recreate. For database-backed apps use upstream-consistent backup procedures. Restore to a test instance first. Never use down -v unless intentional data deletion is desired. See [security guide](../../docs/security.md).
+From `monitoring/uptime-kuma`, [review the settings and start the stack](../../docs/installation.md#start-the-stack). Default access is `http://127.0.0.1:3001`.
 
-Template only: runtime deployment has not been tested.
+Create the administrator and add an HTTP monitor for a disposable endpoint. Configure a notification, stop that endpoint briefly and verify both outage and recovery messages.
+
+## Troubleshooting
+
+If the monitor fails while your browser works, compare DNS, network access and certificate trust. If status changes but alerts do not arrive, check the notification settings for that monitor.
+
+[Read the logs](../../wiki/Troubleshooting.md) · [Back up this stack](../../docs/backups.md) · [Update safely](../../docs/maintenance.md)

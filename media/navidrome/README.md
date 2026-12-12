@@ -1,23 +1,26 @@
-# navidrome
+# Navidrome
 
-Category: Media. Upstream: https://www.navidrome.org/docs/installation/docker/
+Personal music streaming server compatible with Subsonic clients.
 
-## Deploy
+[All apps](../../README.md#applications) · [Compose file](docker-compose.yml) · [Settings](.env.example) · [Upstream guide](https://www.navidrome.org/docs/installation/docker/) · [Project](https://www.navidrome.org/) · [Source](https://github.com/navidrome/navidrome)
 
-From this directory, copy .env.example to .env, review settings, create bind directories with appropriate ownership (do not chmod 777), then run:
+## Before you start
 
-```sh
-docker compose config -q
-docker compose pull
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100
-```
+Prepare writable `./data` for the index and account settings. Place a tagged sample album in `./music`. The container has read-only access to the music files.
 
-Local port: 4533. For remote administration, use an SSH tunnel or trusted HTTPS proxy. Complete upstream first-run setup before allowing access.
+| Host path or volume | Container path | Access |
+|---|---|---|
+| `./data` | `/data` | Read/write |
+| `./music` | `/music` | Read only |
 
-## Maintenance
+## Start and verify
 
-Read upstream release notes, back up all persistent storage and .env securely, then pull and recreate. For database-backed apps use upstream-consistent backup procedures. Restore to a test instance first. Never use down -v unless intentional data deletion is desired. See [security guide](../../docs/security.md).
+From `media/navidrome`, [review the settings and start the stack](../../docs/installation.md#start-the-stack). Default access is `http://127.0.0.1:4533`.
 
-Template only: runtime deployment has not been tested.
+Create the administrator, wait for the scan and play a track. Check that the album and artist match the tags.
+
+## Troubleshooting
+
+If music is missing, check that Navidrome can read the files at `/music`. Review tags, file formats and scan messages before changing permissions.
+
+[Read the logs](../../wiki/Troubleshooting.md) · [Back up this stack](../../docs/backups.md) · [Update safely](../../docs/maintenance.md)

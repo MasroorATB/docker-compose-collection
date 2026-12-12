@@ -1,11 +1,11 @@
-# Monitoring applications
+# Monitoring
 
-[Repository home](../README.md) · [Wiki](../wiki/README.md) · [Port registry](../docs/ports.md)
+These projects start independently. See [how to connect Grafana and Prometheus](../wiki/Networking.md) and [test an alert](../wiki/Monitoring.md).
 
-| Service | Description | Host ports | Project |
-|---|---|---|---|
-| 💓 [Uptime Kuma](uptime-kuma/README.md) | Monitor service availability and receive alerts when endpoints fail. | 3001/tcp | [Upstream](https://github.com/louislam/uptime-kuma) |
-| 📊 [Grafana](grafana/README.md) | Create dashboards and visualize metrics and other data from connected sources. | 3000/tcp | [Upstream](https://grafana.com/oss/grafana/) |
-| 📈 [Prometheus](prometheus/README.md) | Collect and query time-series metrics for infrastructure and applications. | 9090/tcp | [Upstream](https://prometheus.io/) |
+| App | Main host port | Storage on the host |
+|---|---:|---|
+| [Uptime Kuma](uptime-kuma/README.md) | 3001 | `./data` |
+| [Grafana](grafana/README.md) | 3000 | `grafana-data` |
+| [Prometheus](prometheus/README.md) | 9090 | `./prometheus.yml` (read only), `prometheus-data` |
 
-Deploy individual stacks from their own directories. Review prerequisites, security and storage before starting.
+[All apps](../README.md#applications) · [Storage and permissions](../wiki/Storage.md) · [Port registry](../docs/ports.md)

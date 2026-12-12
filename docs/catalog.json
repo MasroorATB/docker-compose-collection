@@ -204,7 +204,7 @@
     "category": "Networking",
     "icon": "🔒",
     "description": "Manage a WireGuard VPN server and client configurations through a web interface.",
-    "project": "https://wg-easy.github.io/wg-easy/",
+    "project": "https://wg-easy.github.io/wg-easy/latest/getting-started/",
     "source": "https://github.com/wg-easy/wg-easy",
     "ports": [
       {

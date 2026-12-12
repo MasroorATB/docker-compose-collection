@@ -1,26 +1,12 @@
-# Deployment and Portainer
+# Deploy through Portainer
 
-[Wiki home](README.md) · [Applications](Applications.md) · [Troubleshooting](Troubleshooting.md)
+[Operator handbook](README.md) · [Compose CLI alternative](../docs/installation.md)
 
-## Compose CLI
+Use one Portainer stack per app. If the same deployment already runs from the CLI, record its [mounts and project name](Storage.md) and back it up before moving it. Avoid two deployments writing to the same data.
 
-From the selected stack directory, copy .env.example to .env only if .env does not exist. Review all values and local prerequisites. Then run:
-```sh
-docker compose config -q
-docker compose pull
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100
-```
+1. Open the [app README](../README.md#applications) and prepare the required files on the **Docker host**. For example, Redis needs its password file and Prometheus needs its YAML configuration.
+2. Create a stack with a unique name. Import that folder’s Compose file. Supply the reviewed variables through the stack environment settings.
+3. Check every relative bind path. If Portainer resolves it in another directory, use the intended absolute path on the Docker host. Confirm the expected named volumes before starting.
+4. Deploy, inspect the published ports and actual mounts, then complete the app’s first test. Check persistence after restarting.
 
-Use docker compose stop to stop containers without deleting them. Use docker compose down to remove containers and project networks; persistent named volumes remain unless explicitly removed. Never use down -v casually.
-
-## Portainer
-
-Create a separate stack for each application. Paste or import its Compose file and supply variables in Portainer's stack environment settings. Relative bind mounts resolve in the deployment context, not necessarily your original checkout: replace them with explicit host paths where necessary. Prepare files such as Prometheus configuration and Redis secrets on the actual Docker host. Use a unique stack name. Do not start a CLI and Portainer deployment of the same stack simultaneously.
-
-## Verify
-
-Inspect the deployed configuration and published ports, check logs, and complete first-run authentication. Portainer compatibility has not been runtime-certified across all services.
-
-For upgrades see [Updates](Updates.md).
+The automated checks use the Compose CLI. Verify the deployment on your Portainer installation separately.

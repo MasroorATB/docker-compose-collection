@@ -1,23 +1,21 @@
-# adminer
+# Adminer
 
-Category: Development. Upstream: https://hub.docker.com/_/adminer
+Lightweight web interface for administering supported SQL databases.
 
-## Deploy
+[All apps](../../README.md#applications) · [Compose file](docker-compose.yml) · [Settings](.env.example) · [Upstream guide](https://hub.docker.com/_/adminer) · [Project](https://www.adminer.org/) · [Source](https://github.com/vrana/adminer)
 
-From this directory, copy .env.example to .env, review settings, create bind directories with appropriate ownership (do not chmod 777), then run:
+## Before you start
 
-```sh
-docker compose config -q
-docker compose pull
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100
-```
+Have a supported database ready. This stack starts only the Adminer web interface. Use a database hostname reachable from the container. Its own `localhost` points back to Adminer. Restrict access to database administrators.
 
-Local port: 8084. For remote administration, use an SSH tunnel or trusted HTTPS proxy. Complete upstream first-run setup before allowing access.
+## Start and verify
 
-## Maintenance
+From `development/adminer`, [review the settings and start the stack](../../docs/installation.md#start-the-stack). Default access is `http://127.0.0.1:8084`.
 
-Read upstream release notes, back up all persistent storage and .env securely, then pull and recreate. For database-backed apps use upstream-consistent backup procedures. Restore to a test instance first. Never use down -v unless intentional data deletion is desired. See [security guide](../../docs/security.md).
+Sign in to a test database with a read-only account. Open a table and confirm the expected rows appear.
 
-Template only: runtime deployment has not been tested.
+## Troubleshooting
+
+If the login page loads but the database connection fails, check the database hostname, port and account permissions. Changing `HOST_PORT` only moves the web interface.
+
+[Read the logs](../../wiki/Troubleshooting.md) · [Back up this stack](../../docs/backups.md) · [Update safely](../../docs/maintenance.md)

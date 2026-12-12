@@ -1,23 +1,25 @@
-# homepage
+# Homepage
 
-Category: Productivity. Upstream: https://gethomepage.dev/installation/docker/
+Customizable dashboard for links, service widgets and home-lab status.
 
-## Deploy
+[All apps](../../README.md#applications) · [Compose file](docker-compose.yml) · [Settings](.env.example) · [Upstream guide](https://gethomepage.dev/installation/docker/) · [Project](https://gethomepage.dev/) · [Source](https://github.com/gethomepage/homepage)
 
-From this directory, copy .env.example to .env, review settings, create bind directories with appropriate ownership (do not chmod 777), then run:
+## Before you start
 
-```sh
-docker compose config -q
-docker compose pull
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100
-```
+Prepare writable `./config`. The default `HOMEPAGE_ALLOWED_HOSTS` is `localhost:3006`. If you change the browser hostname or port, update this setting to match and recreate the service. Keep widget tokens private.
 
-Local port: 3006. For remote administration, use an SSH tunnel or trusted HTTPS proxy. Set HOMEPAGE_ALLOWED_HOSTS for your actual hostname.
+| Host path or volume | Container path | Access |
+|---|---|---|
+| `./config` | `/app/config` | Read/write |
 
-## Maintenance
+## Start and verify
 
-Read upstream release notes, back up all persistent storage and .env securely, then pull and recreate. For database-backed apps use upstream-consistent backup procedures. Restore to a test instance first. Never use down -v unless intentional data deletion is desired. See [security guide](../../docs/security.md).
+From `productivity/homepage`, [review the settings and start the stack](../../docs/installation.md#start-the-stack). Default access is `http://localhost:3006`.
 
-Template only: runtime deployment has not been tested.
+Open the dashboard using `localhost`. Add a service link and confirm it opens from your browser. Test any widget separately from the dashboard container.
+
+## Troubleshooting
+
+For a host validation error, compare the exact hostname and port in the browser with the allowed hosts. For a widget error, check container connectivity and API credentials.
+
+[Read the logs](../../wiki/Troubleshooting.md) · [Back up this stack](../../docs/backups.md) · [Update safely](../../docs/maintenance.md)

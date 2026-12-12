@@ -1,23 +1,26 @@
-# portainer
+# Portainer
 
-Category: Management. Upstream: https://docs.portainer.io/start/install-ce/server/docker/linux
+Web management interface for Docker containers, images, volumes and stacks.
 
-## Deploy
+[All apps](../../README.md#applications) · [Compose file](docker-compose.yml) · [Settings](.env.example) · [Upstream guide](https://docs.portainer.io/start/install-ce/server/docker/linux) · [Project](https://www.portainer.io/) · [Source](https://github.com/portainer/portainer)
 
-From this directory, copy .env.example to .env, review settings, create bind directories with appropriate ownership (do not chmod 777), then run:
+## Before you start
 
-```sh
-docker compose config -q
-docker compose pull
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100
-```
+This stack mounts the [Docker socket](../../docs/docker-socket.md) and stores settings in a [named volume](../../docs/backup-volumes.md). Restrict the interface to trusted administrators. Arrange private access before starting.
 
-Local port: 9443. For remote administration, use an SSH tunnel or trusted HTTPS proxy. Docker socket access is highly privileged even when mounted read-only. Restrict to trusted administrators.
+| Host path or volume | Container path | Access |
+|---|---|---|
+| `/var/run/docker.sock` | `/var/run/docker.sock` | Read/write |
+| `portainer-data` (named volume) | `/data` | Read/write |
 
-## Maintenance
+## Start and verify
 
-Read upstream release notes, back up all persistent storage and .env securely, then pull and recreate. For database-backed apps use upstream-consistent backup procedures. Restore to a test instance first. Never use down -v unless intentional data deletion is desired. See [security guide](../../docs/security.md).
+From `management/portainer`, [review the settings and start the stack](../../docs/installation.md#start-the-stack). Default access is `https://127.0.0.1:9443`.
 
-Template only: runtime deployment has not been tested.
+Use HTTPS, verify the certificate and create the first administrator promptly. Select the local environment and inspect a disposable container without changing it.
+
+## Troubleshooting
+
+If setup has timed out on a fresh installation, restart the service and open the setup page again. If the environment is unavailable, check the socket mount. Keep the data volume intact.
+
+[Read the logs](../../wiki/Troubleshooting.md) · [Back up this stack](../../docs/backups.md) · [Update safely](../../docs/maintenance.md)

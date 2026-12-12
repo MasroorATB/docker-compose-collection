@@ -1,23 +1,26 @@
-# nginx-proxy-manager
+# Nginx Proxy Manager
 
-Category: Networking. Upstream: https://nginxproxymanager.com/setup/
+Manage reverse proxy hosts, redirects and TLS certificates through a web UI.
 
-## Deploy
+[All apps](../../README.md#applications) · [Compose file](docker-compose.yml) · [Settings](.env.example) · [Upstream guide](https://nginxproxymanager.com/setup/) · [Project](https://nginxproxymanager.com/) · [Source](https://github.com/NginxProxyManager/nginx-proxy-manager)
 
-From this directory, copy .env.example to .env, review settings, create bind directories with appropriate ownership (do not chmod 777), then run:
+## Before you start
 
-```sh
-docker compose config -q
-docker compose pull
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100
-```
+Prepare writable `./data` and `./letsencrypt`. Protect both in backups. `BIND_IP` and `HOST_PORT` control the admin page. `PROXY_BIND_IP` independently controls ports 80 and 443. All three start on loopback.
 
-Local port: 8181. For remote administration, use an SSH tunnel or trusted HTTPS proxy. Proxy ports 80/443 are loopback-only; change PROXY_BIND_IP only if intentionally serving traffic. Secure the initial administrator account immediately.
+| Host path or volume | Container path | Access |
+|---|---|---|
+| `./data` | `/data` | Read/write |
+| `./letsencrypt` | `/etc/letsencrypt` | Read/write |
 
-## Maintenance
+## Start and verify
 
-Read upstream release notes, back up all persistent storage and .env securely, then pull and recreate. For database-backed apps use upstream-consistent backup procedures. Restore to a test instance first. Never use down -v unless intentional data deletion is desired. See [security guide](../../docs/security.md).
+From `networking/nginx-proxy-manager`, [review the settings and start the stack](../../docs/installation.md#start-the-stack). Default access is `http://127.0.0.1:8181`.
 
-Template only: runtime deployment has not been tested.
+Secure the administrator account. Add a test proxy host for a backend on a [shared network](../../wiki/Networking.md). Verify the intended hostname, certificate and application response from a trusted client.
+
+## Troubleshooting
+
+For a 502, check the backend service name and container port. For certificate failures, check DNS and the requirements of your chosen validation method. Leave the admin port private.
+
+[Read the logs](../../wiki/Troubleshooting.md) · [Back up this stack](../../docs/backups.md) · [Update safely](../../docs/maintenance.md)

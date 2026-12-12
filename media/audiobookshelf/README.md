@@ -1,23 +1,28 @@
-# audiobookshelf
+# Audiobookshelf
 
-Category: Media. Upstream: https://www.audiobookshelf.org/guides/docker-install/
+Organize and stream audiobooks and podcasts, with listening progress.
 
-## Deploy
+[All apps](../../README.md#applications) · [Compose file](docker-compose.yml) · [Settings](.env.example) · [Upstream guide](https://www.audiobookshelf.org/guides/docker-install/) · [Project](https://www.audiobookshelf.org/) · [Source](https://github.com/advplyr/audiobookshelf)
 
-From this directory, copy .env.example to .env, review settings, create bind directories with appropriate ownership (do not chmod 777), then run:
+## Before you start
 
-```sh
-docker compose config -q
-docker compose pull
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100
-```
+Prepare writable `./config`, `./metadata` and `./podcasts`. Place a sample book in `./audiobooks`. The app can read that library but cannot edit its files.
 
-Local port: 13378. For remote administration, use an SSH tunnel or trusted HTTPS proxy. Complete upstream first-run setup before allowing access.
+| Host path or volume | Container path | Access |
+|---|---|---|
+| `./config` | `/config` | Read/write |
+| `./metadata` | `/metadata` | Read/write |
+| `./audiobooks` | `/audiobooks` | Read only |
+| `./podcasts` | `/podcasts` | Read/write |
 
-## Maintenance
+## Start and verify
 
-Read upstream release notes, back up all persistent storage and .env securely, then pull and recreate. For database-backed apps use upstream-consistent backup procedures. Restore to a test instance first. Never use down -v unless intentional data deletion is desired. See [security guide](../../docs/security.md).
+From `media/audiobookshelf`, [review the settings and start the stack](../../docs/installation.md#start-the-stack). Default access is `http://127.0.0.1:13378`.
 
-Template only: runtime deployment has not been tested.
+Secure the first account. Add an audiobook library at `/audiobooks` and a podcast library at `/podcasts`. Play part of a book and confirm playback resumes after a restart.
+
+## Troubleshooting
+
+For a missing title, check the library type and container path. For failed downloads or missing cover art, check write access to the podcast and metadata directories.
+
+[Read the logs](../../wiki/Troubleshooting.md) · [Back up this stack](../../docs/backups.md) · [Update safely](../../docs/maintenance.md)
