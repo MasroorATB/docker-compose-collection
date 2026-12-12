@@ -1,23 +1,25 @@
-# syncthing
+# Syncthing
 
-Category: Productivity. Upstream: https://github.com/syncthing/syncthing
+Synchronize files directly between trusted devices without central cloud storage.
 
-## Deploy
+[All apps](../../README.md#applications) · [Compose file](docker-compose.yml) · [Settings](.env.example) · [Upstream guide](https://github.com/syncthing/syncthing) · [Project](https://syncthing.net/)
 
-From this directory, copy .env.example to .env, review settings, create bind directories with appropriate ownership (do not chmod 777), then run:
+## Before you start
 
-```sh
-docker compose config -q
-docker compose pull
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100
-```
+Prepare writable `./data` and match `PUID` and `PGID` to its owner. Keep the GUI on loopback. `SYNC_BIND_IP` independently binds TCP and UDP 22000 to loopback by default. For direct LAN connections, choose a trusted private interface and review firewall rules. The template does not publish a separate discovery port.
 
-Local port: 8384. For remote administration, use an SSH tunnel or trusted HTTPS proxy. Set a GUI password and configure peer connectivity; discovery and LAN exposure are not enabled by default.
+| Host path or volume | Container path | Access |
+|---|---|---|
+| `./data` | `/var/syncthing` | Read/write |
 
-## Maintenance
+## Start and verify
 
-Read upstream release notes, back up all persistent storage and .env securely, then pull and recreate. For database-backed apps use upstream-consistent backup procedures. Restore to a test instance first. Never use down -v unless intentional data deletion is desired. See [security guide](../../docs/security.md).
+From `productivity/syncthing`, [review the settings and start the stack](../../docs/installation.md#start-the-stack). Default access is `http://127.0.0.1:8384`.
 
-Template only: runtime deployment has not been tested.
+Set a GUI password. Pair a trusted test device by verifying both device IDs. Share a disposable folder under `/var/syncthing` and check a small file in each direction. Keep separate backups because deletions can sync too.
+
+## Troubleshooting
+
+Check device approval, peer addresses, folder ownership and the actual transport in use. Changing `HOST_PORT` moves only the GUI.
+
+[Read the logs](../../wiki/Troubleshooting.md) · [Back up this stack](../../docs/backups.md) · [Update safely](../../docs/maintenance.md)

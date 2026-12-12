@@ -1,24 +1,40 @@
-# Networking and port management
+# Connect two Compose projects
 
-[Wiki home](README.md) · [Applications](Applications.md) · [Troubleshooting](Troubleshooting.md)
+[Operator handbook](README.md) · [All port mappings](../docs/ports.md)
 
-A mapping such as 127.0.0.1:8080:25600 means host TCP port 8080 forwards to container port 25600. Internal ports can repeat across independent containers; published host ports must be coordinated.
+Each project normally has a separate network. From the host, use the published host port. From another container on a shared network, use the service name and container port. A container’s `localhost` points to itself.
 
-The [port registry](../docs/ports.md) lists all 25 current mappings. TCP and UDP are distinct protocols; Syncthing intentionally uses 22000 on both. Only WireGuard's UDP listener is intentionally publicly bound by default. Nginx Proxy Manager's web ports default to loopback.
+## Example with Grafana and Prometheus
 
-```sh
-python3 scripts/check-ports.py --examples
-python3 scripts/check-ports.py
-ss -lntup
-docker ps --format '{{.Names}} {{.Ports}}'
+This optional example assumes both projects run on one Docker host. It leaves the host bindings unchanged. Create a dedicated network once. If the name already exists, inspect its members before using it.
+
+```bash
+docker network create compose-metrics
 ```
 
-Run the Python commands from the repository root. The checker validates configured allocations, not other host processes. Inspect actual listeners before starting. Shell environment overrides .env values in Compose; avoid exporting generic HOST_PORT globally.
+Save the following as `metrics.yaml` in `monitoring/grafana`. Save a second copy in `monitoring/prometheus` with the service key `grafana` changed to `prometheus`. Keep these local edits out of commits.
 
-## Cross-stack connectivity
+```yaml
+services:
+  grafana:
+    networks:
+      - default
+      - metrics
+networks:
+  metrics:
+    external: true
+    name: compose-metrics
+```
 
-Each Compose project normally has its own network. A container's localhost is itself, not the host or another container. For services that must talk, deliberately create a shared external Docker network and attach only the required services using a reviewed Compose override. Use unique service DNS names. Do not attach databases to a general public-facing network.
+From each folder, check the merged configuration and apply it. Continue using both files for future changes to these deployments.
 
-Avoid host network mode unless specifically required; it bypasses ordinary port mapping assumptions. Check firewall rules externally because Docker can interact with host firewall rules in unexpected ways.
+```bash
+docker compose -f docker-compose.yml -f metrics.yaml config -q &&
+docker compose -f docker-compose.yml -f metrics.yaml up -d
+```
 
-Next: [Remote access](Remote-Access.md).
+In Grafana, set the Prometheus data source URL to `http://prometheus:9090`. Test the connection, then query `up`. If the host can open Prometheus but Grafana cannot, use `docker network inspect compose-metrics` to confirm both containers joined.
+
+Only attach services that should communicate. Containers on a shared network can reach each other’s listening ports even when the host mapping uses loopback.
+
+[Docker networking guide](https://docs.docker.com/compose/how-tos/networking/) · [Monitoring](Monitoring.md)

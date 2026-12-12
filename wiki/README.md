@@ -1,35 +1,15 @@
-# Docker Compose Collection Wiki
+# Operator handbook
 
-A practical handbook for deploying and maintaining the 20 independent self-hosted stacks in this repository. Start with a single application, verify its behavior, and expand gradually. Configuration checks are not runtime certification.
+[Find an app](../README.md#applications) · [Install your first service](../docs/installation.md) · [Diagnose a problem](Troubleshooting.md)
 
-## Start here
-
-| Guide | Purpose |
+| What are you trying to do? | Start here |
 |---|---|
-| [Getting started](Getting-Started.md) | Prerequisites and first deployment |
-| [Deployment and Portainer](Deployment.md) | Compose CLI and Portainer workflows |
-| [Networking and ports](Networking.md) | Host/container ports and shared networks |
-| [Remote access, TLS and Cloudflare](Remote-Access.md) | Safe access from outside the server |
-| [Security and privacy](Security.md) | Threat model and hardening |
-| [Storage and permissions](Storage.md) | Persistent data and ownership |
-| [Backup and disaster recovery](Backup-Recovery.md) | Backup planning, restore and disaster recovery |
-| [Updates and rollback](Updates.md) | Controlled upgrades and version pinning |
-| [Monitoring and logs](Monitoring.md) | Health, availability and logs |
-| [Troubleshooting](Troubleshooting.md) | Diagnose common failures |
-| [Testing and CI](Testing.md) | What CI checks and what remains untested |
-| [Architecture and stack combinations](Architecture.md) | Combine services without unnecessary exposure |
-| [Frequently asked questions](FAQ.md) | Answers to common questions |
-| [Contributing and conventions](Contributing.md) | Add and maintain stacks consistently |
+| Choose services that work together | [Stack combinations](Architecture.md) |
+| Import a stack in a web interface | [Portainer deployment](Deployment.md) |
+| Connect two Compose projects | [Shared networks](Networking.md) |
+| Reach a private UI from a laptop | [SSH and HTTPS](Remote-Access.md) |
+| Identify the files a service uses | [Storage and permissions](Storage.md) |
+| Detect an outage or check a metric | [Monitoring and logs](Monitoring.md) |
+| Recover data or plan a release | [Backups](../docs/backups.md) · [Updates](../docs/maintenance.md) |
 
-## Application directory
-
-[Browse all 20 services](Applications.md), including deployment notes, upstream links, port assignments, storage, first-run checks and troubleshooting.
-
-## Canonical references
-
-- [Repository README](../README.md)
-- [Port registry](../docs/ports.md)
-- [Current audit status](../docs/audit.md)
-- [Security policy](../SECURITY.md)
-
-The wiki is version-controlled with the Compose files. All paths and examples refer to this repository unless explicitly noted. Never put passwords, private keys, real domains or personal server details in documentation.
+[Port registry](../docs/ports.md) · [Security checklist](../docs/security.md) · [Repository commands](../scripts/README.md) · [Test coverage](../docs/runtime-testing.md)

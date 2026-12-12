@@ -1,11 +1,11 @@
-# Development applications
+# Development
 
-[Repository home](../README.md) · [Wiki](../wiki/README.md) · [Port registry](../docs/ports.md)
+Adminer needs a separate SQL database. Gitea publishes web access only. Redis needs a password file before it can start.
 
-| Service | Description | Host ports | Project |
-|---|---|---|---|
-| ☕ [Gitea](gitea/README.md) | Self-hosted Git repository platform with issues and pull requests. | 3005/tcp | [Upstream](https://about.gitea.com/) |
-| 🗃️ [Adminer](adminer/README.md) | Lightweight web interface for administering supported SQL databases. | 8084/tcp | [Upstream](https://www.adminer.org/) |
-| ⚡ [Redis](redis/README.md) | In-memory data store for caching, data structures and messaging. | 6379/tcp | [Upstream](https://redis.io/) |
+| App | Main host port | Storage on the host |
+|---|---:|---|
+| [Gitea](gitea/README.md) | 3005 | `./data` |
+| [Adminer](adminer/README.md) | 8084 | No app data mount |
+| [Redis](redis/README.md) | 6379 | `./data`, `./secrets/redis.conf` (read only) |
 
-Deploy individual stacks from their own directories. Review prerequisites, security and storage before starting.
+[All apps](../README.md#applications) · [Storage and permissions](../wiki/Storage.md) · [Port registry](../docs/ports.md)

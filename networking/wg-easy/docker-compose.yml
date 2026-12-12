@@ -17,7 +17,7 @@ services:
       - ./wireguard:/etc/wireguard
       - /lib/modules:/lib/modules:ro
     # Port format: HOST:CONTAINER/PROTOCOL. Host allocations: docs/ports.md.
-    # Upstream port reference: https://wg-easy.github.io/wg-easy/
+    # Upstream port reference: https://wg-easy.github.io/wg-easy/latest/getting-started/
     ports:
       - "${VPN_PORT:-51820}:51820/udp" # Developer container port: 51820/udp
       - "${BIND_IP:-127.0.0.1}:${UI_PORT:-51821}:51821/tcp" # Developer container port: 51821/tcp

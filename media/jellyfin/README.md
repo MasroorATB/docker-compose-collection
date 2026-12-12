@@ -1,23 +1,27 @@
-# jellyfin
+# Jellyfin
 
-Category: Media. Upstream: https://jellyfin.org/docs/general/installation/container/
+Stream your own movies, TV shows and music to compatible clients.
 
-## Deploy
+[All apps](../../README.md#applications) · [Compose file](docker-compose.yml) · [Settings](.env.example) · [Upstream guide](https://jellyfin.org/docs/general/installation/container/) · [Project](https://jellyfin.org/) · [Source](https://github.com/jellyfin/jellyfin)
 
-From this directory, copy .env.example to .env, review settings, create bind directories with appropriate ownership (do not chmod 777), then run:
+## Before you start
 
-```sh
-docker compose config -q
-docker compose pull
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100
-```
+Create writable `./config` and `./cache` directories. Put a small test video in `./media`. The library is mounted read-only. The template does not pass through a GPU.
 
-Local port: 8096. For remote administration, use an SSH tunnel or trusted HTTPS proxy. Complete upstream first-run setup before allowing access.
+| Host path or volume | Container path | Access |
+|---|---|---|
+| `./config` | `/config` | Read/write |
+| `./cache` | `/cache` | Read/write |
+| `./media` | `/media` | Read only |
 
-## Maintenance
+## Start and verify
 
-Read upstream release notes, back up all persistent storage and .env securely, then pull and recreate. For database-backed apps use upstream-consistent backup procedures. Restore to a test instance first. Never use down -v unless intentional data deletion is desired. See [security guide](../../docs/security.md).
+From `media/jellyfin`, [review the settings and start the stack](../../docs/installation.md#start-the-stack). Default access is `http://127.0.0.1:8096`.
 
-Template only: runtime deployment has not been tested.
+Create the administrator, add a library using `/media` and play the test video. Confirm the library remains after restarting.
+
+## Troubleshooting
+
+For an empty library, check read permissions and the path inside the container. For stuttering playback, check the client codec, transcoding logs, CPU load and free cache space.
+
+[Read the logs](../../wiki/Troubleshooting.md) · [Back up this stack](../../docs/backups.md) · [Update safely](../../docs/maintenance.md)

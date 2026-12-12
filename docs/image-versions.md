@@ -1,11 +1,17 @@
-# Image version management
+# Pin a tested image
 
-Existing IMAGE overrides remain supported. Do not treat latest, lts or major tags as immutable. On the target architecture, pull the intended image, review release notes and vulnerabilities, run smoke and feature tests, then record a digest in the local .env IMAGE variable.
+A tag such as `latest`, `lts` or `15` can point to a different build over time. Record the running image **before** you pull a replacement. In a running single-service stack, use the container’s image ID to find its repository digests.
 
-```sh
-docker compose pull
-docker compose config --images
-docker image inspect --format '{{json .RepoDigests}}' IMAGE_REFERENCE
+```bash
+id=$(docker compose ps -q) &&
+image_id=$(docker inspect --format '{{.Image}}' "$id") &&
+docker image inspect --format '{{json .RepoDigests}}' "$image_id"
 ```
 
-Use the matching repository digest, not an unrelated image ID. Keep previous versions and application-consistent backups; schema upgrades can prevent rollback. Dependabot's Docker ecosystem does not reliably discover variable-substituted images, so use the generated inventory and upstream release monitoring. Do not blindly auto-update production containers.
+Save the complete matching `repository@sha256:…` reference privately with the backup. If the list is empty, locate the correct registry digest and verify it before upgrading. A local image ID cannot substitute for the registry reference.
+
+Test the candidate on an isolated host with the same architecture. Review release notes, scan it, run the app’s first test and confirm you can restore a backup. Put the complete tested reference in the app’s `.env` as `IMAGE=repository@sha256:…`, replacing the entire example value.
+
+Run `docker compose config --images` in that folder to verify the effective reference. The repository inventory script uses `.env.example`, so it cannot confirm your local pin.
+
+[Apply an update or roll back](maintenance.md)

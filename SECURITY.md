@@ -1,3 +1,5 @@
-# Security policy
+# Report a security issue
 
-Report vulnerabilities privately to the repository owner. Do not post credentials or exploit details in public issues. See docs/security.md. Templates are provided without runtime security certification.
+Contact the repository owner privately. Include the affected stack, commit or image version, expected behavior and a redacted description of the impact. Keep credentials, private keys, raw logs and sensitive reproduction details out of public issues.
+
+If you exposed a credential, revoke or rotate it immediately. See the [deployment security checklist](docs/security.md) and [scan coverage](docs/runtime-testing.md).

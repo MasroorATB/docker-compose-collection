@@ -1,9 +1,9 @@
-# Security applications
+# Security
 
-[Repository home](../README.md) · [Wiki](../wiki/README.md) · [Port registry](../docs/ports.md)
+Before provisioning, configure [private HTTPS access](../wiki/Remote-Access.md) and plan a [restore test](../docs/backups.md).
 
-| Service | Description | Host ports | Project |
-|---|---|---|---|
-| 🔐 [Vaultwarden](vaultwarden/README.md) | Unofficial Bitwarden-compatible password vault server written in Rust. | 8222/tcp | [Upstream](https://github.com/dani-garcia/vaultwarden) |
+| App | Main host port | Storage on the host |
+|---|---:|---|
+| [Vaultwarden](vaultwarden/README.md) | 8222 | `./data` |
 
-Deploy individual stacks from their own directories. Review prerequisites, security and storage before starting.
+[All apps](../README.md#applications) · [Storage and permissions](../wiki/Storage.md) · [Port registry](../docs/ports.md)

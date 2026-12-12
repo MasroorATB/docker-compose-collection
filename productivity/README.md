@@ -1,12 +1,12 @@
-# Productivity applications
+# Productivity
 
-[Repository home](../README.md) · [Wiki](../wiki/README.md) · [Port registry](../docs/ports.md)
+For widgets and peer connections, check which machine needs to reach the service. The browser and the application container have different network paths.
 
-| Service | Description | Host ports | Project |
-|---|---|---|---|
-| 🏠 [Homepage](homepage/README.md) | Customizable dashboard for links, service widgets and home-lab status. | 3006/tcp | [Upstream](https://gethomepage.dev/) |
-| 🔄 [Syncthing](syncthing/README.md) | Synchronize files directly between trusted devices without central cloud storage. | 8384/tcp, 22000/tcp, 22000/udp | [Upstream](https://syncthing.net/) |
-| 📄 [Stirling PDF](stirling-pdf/README.md) | Browser-based PDF tools for merging, splitting, converting and editing documents. | 8082/tcp | [Upstream](https://www.stirlingpdf.com/) |
-| 🧰 [IT-Tools](it-tools/README.md) | Collection of browser utilities for encoding, formatting, hashing and other technical tasks. | 8083/tcp | [Upstream](https://it-tools.tech/) |
+| App | Main host port | Storage on the host |
+|---|---:|---|
+| [Homepage](homepage/README.md) | 3006 | `./config` |
+| [Syncthing](syncthing/README.md) | 8384 | `./data` |
+| [Stirling PDF](stirling-pdf/README.md) | 8082 | `./configs`, `./trainingData` |
+| [IT-Tools](it-tools/README.md) | 8083 | No app data mount |
 
-Deploy individual stacks from their own directories. Review prerequisites, security and storage before starting.
+[All apps](../README.md#applications) · [Storage and permissions](../wiki/Storage.md) · [Port registry](../docs/ports.md)

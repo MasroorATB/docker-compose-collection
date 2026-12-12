@@ -1,23 +1,25 @@
-# gitea
+# Gitea
 
-Category: Development. Upstream: https://docs.gitea.com/installation/install-with-docker
+Self-hosted Git repository platform with issues and pull requests.
 
-## Deploy
+[All apps](../../README.md#applications) · [Compose file](docker-compose.yml) · [Settings](.env.example) · [Upstream guide](https://docs.gitea.com/installation/install-with-docker) · [Project](https://about.gitea.com/) · [Source](https://github.com/go-gitea/gitea)
 
-From this directory, copy .env.example to .env, review settings, create bind directories with appropriate ownership (do not chmod 777), then run:
+## Before you start
 
-```sh
-docker compose config -q
-docker compose pull
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100
-```
+Prepare writable `./data`. Decide on the URL people will use to clone repositories and choose a database in the setup wizard. If you use an external database, include it in your backup plan.
 
-Local port: 3005. For remote administration, use an SSH tunnel or trusted HTTPS proxy. Complete upstream first-run setup before allowing access.
+| Host path or volume | Container path | Access |
+|---|---|---|
+| `./data` | `/data` | Read/write |
 
-## Maintenance
+## Start and verify
 
-Read upstream release notes, back up all persistent storage and .env securely, then pull and recreate. For database-backed apps use upstream-consistent backup procedures. Restore to a test instance first. Never use down -v unless intentional data deletion is desired. See [security guide](../../docs/security.md).
+From `development/gitea`, [review the settings and start the stack](../../docs/installation.md#start-the-stack). Default access is `http://127.0.0.1:3005`.
 
-Template only: runtime deployment has not been tested.
+Set the application URL, create an administrator and push a small commit to a test repository. Clone it into a fresh folder using the HTTP or HTTPS URL Gitea displays.
+
+## Troubleshooting
+
+If clone links show the wrong hostname or port, review the application URL and proxy headers. The template publishes no SSH port.
+
+[Read the logs](../../wiki/Troubleshooting.md) · [Back up this stack](../../docs/backups.md) · [Update safely](../../docs/maintenance.md)

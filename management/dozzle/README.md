@@ -1,23 +1,25 @@
-# dozzle
+# Dozzle
 
-Category: Management. Upstream: https://dozzle.dev/
+Lightweight web interface for viewing and searching container logs in real time.
 
-## Deploy
+[All apps](../../README.md#applications) · [Compose file](docker-compose.yml) · [Settings](.env.example) · [Upstream guide](https://dozzle.dev/) · [Source](https://github.com/amir20/dozzle)
 
-From this directory, copy .env.example to .env, review settings, create bind directories with appropriate ownership (do not chmod 777), then run:
+## Before you start
 
-```sh
-docker compose config -q
-docker compose pull
-docker compose up -d
-docker compose ps
-docker compose logs --tail=100
-```
+Review [Docker socket access](../../docs/docker-socket.md) before starting. The read-only socket mount still gives Dozzle access to the Docker API. Keep the interface private. Logs may contain tokens or personal data.
 
-Local port: 9999. For remote administration, use an SSH tunnel or trusted HTTPS proxy. Docker socket access is highly privileged even when mounted read-only. Restrict to trusted administrators.
+| Host path or volume | Container path | Access |
+|---|---|---|
+| `/var/run/docker.sock` | `/var/run/docker.sock` | Read only |
 
-## Maintenance
+## Start and verify
 
-Read upstream release notes, back up all persistent storage and .env securely, then pull and recreate. For database-backed apps use upstream-consistent backup procedures. Restore to a test instance first. Never use down -v unless intentional data deletion is desired. See [security guide](../../docs/security.md).
+From `management/dozzle`, [review the settings and start the stack](../../docs/installation.md#start-the-stack). Default access is `http://127.0.0.1:9999`.
 
-Template only: runtime deployment has not been tested.
+Select a disposable container and compare its latest entries with `docker logs --tail=10 CONTAINER`, replacing `CONTAINER` with its name. Verify your access controls block untrusted users.
+
+## Troubleshooting
+
+If no containers appear, check the socket path and Docker permissions. Do not make the socket world-writable.
+
+[Read the logs](../../wiki/Troubleshooting.md) · [Back up this stack](../../docs/backups.md) · [Update safely](../../docs/maintenance.md)
